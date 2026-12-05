@@ -1,0 +1,8 @@
+{
+  "name": "Remix Elektroi - Monitor de Red",
+  "description": "Plataforma de monitoreo de dispositivos de red en tiempo real: Switches, Routers, Servidores, Teléfonos IP, Impresoras y UPS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
