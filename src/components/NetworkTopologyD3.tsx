@@ -66,8 +66,17 @@ const NetworkTopologyD3Component: React.FC = () => {
 
   const svgRef = useRef<SVGSVGElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const simulationRef = useRef<d3.Simulation<TopologyNode, TopologyLink> | null>(null);
   const zoomBehaviorRef = useRef<d3.ZoomBehavior<SVGSVGElement, unknown> | null>(null);
+  const nodeElementsRef = useRef<d3.Selection<SVGGElement, TopologyNode, SVGGElement, unknown> | null>(null);
+  const linkLinesRef = useRef<d3.Selection<SVGLineElement, TopologyLink, SVGGElement, unknown> | null>(null);
+  const packetGroupRef = useRef<d3.Selection<SVGGElement, unknown, null, undefined> | null>(null);
+  const simLinksRef = useRef<TopologyLink[]>([]);
+  const simNodesRef = useRef<TopologyNode[]>([]);
+  const initialHierarchicalPosRef = useRef<Map<string, { x: number; y: number }>>(new Map());
+  const setSelectedDeviceRef = useRef(setSelectedDevice);
+  setSelectedDeviceRef.current = setSelectedDevice;
 
   // Layout & Display Controls
   const [layoutMode, setLayoutMode] = useState<'hierarchical' | 'force'>('hierarchical');
@@ -77,7 +86,9 @@ const NetworkTopologyD3Component: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [hoveredNode, setHoveredNode] = useState<TopologyNode | null>(null);
   const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number } | null>(null);
-  const [dimensions, setDimensions] = useState<{ width: number; height: number }>({ width: 900, height: 500 });
+  const [canvasWidth, setCanvasWidth] = useState<number>(900);
+  const canvasHeight = isExpanded ? Math.max(640, Math.floor(window.innerHeight * 0.75)) : 500;
+  const dimensions = useMemo(() => ({ width: canvasWidth, height: canvasHeight }), [canvasWidth, canvasHeight]);
 
   // Theme-aware color palette
   const themeColors = useMemo(() => {
@@ -99,22 +110,24 @@ const NetworkTopologyD3Component: React.FC = () => {
     };
   }, [theme]);
 
-  // Container dynamic resizing with ResizeObserver
+  // Measure only stage width to avoid height ResizeObserver feedback loops
   useEffect(() => {
-    if (!containerRef.current) return;
+    const target = stageRef.current;
+    if (!target) return;
+    const initialW = Math.floor(target.getBoundingClientRect().width);
+    if (initialW > 0) {
+      setCanvasWidth(prev => (Math.abs(prev - initialW) >= 4 ? initialW : prev));
+    }
     const observer = new ResizeObserver((entries) => {
       for (const entry of entries) {
-        const { width, height } = entry.contentRect;
-        if (width > 0 && height > 0) {
-          setDimensions({
-            width: Math.floor(width),
-            height: isExpanded ? Math.max(680, Math.floor(window.innerHeight * 0.75)) : Math.max(480, Math.floor(height))
-          });
+        const nextW = Math.floor(entry.contentRect.width);
+        if (nextW > 0) {
+          setCanvasWidth(prev => (Math.abs(prev - nextW) >= 4 ? nextW : prev));
         }
       }
     });
 
-    observer.observe(containerRef.current);
+    observer.observe(target);
     return () => observer.disconnect();
   }, [isExpanded]);
 
@@ -335,7 +348,10 @@ const NetworkTopologyD3Component: React.FC = () => {
     return ids;
   }, [nodes, filterStatus, searchQuery]);
 
-  // Main D3 Rendering & Physics Simulation Loop
+  const filteredNodeIdsRef = useRef<Set<string>>(filteredNodeIds);
+  filteredNodeIdsRef.current = filteredNodeIds;
+
+  // Main D3 Rendering & Physics Simulation Loop (does NOT re-run on filter/traffic toggles)
   useEffect(() => {
     if (!svgRef.current || dimensions.width === 0 || dimensions.height === 0) return;
 
@@ -361,22 +377,20 @@ const NetworkTopologyD3Component: React.FC = () => {
     // Clone data for D3 mutation safety
     const simNodes: TopologyNode[] = nodes.map(d => ({ ...d }));
     const simLinks: TopologyLink[] = links.map(d => ({ ...d }));
+    simNodesRef.current = simNodes;
+    simLinksRef.current = simLinks;
+
+    const initialPosMap = new Map<string, { x: number; y: number }>();
 
     // Define Layout Coordinates
     if (layoutMode === 'hierarchical') {
-      // Stratified layers:
-      // Layer 0 (WAN): Y = 60
-      // Layer 1 (Core): Y = 160
-      // Layer 2 (VLAN Hubs): Y = 280
-      // Layer 3 (Devices): Y = 410
       const layerY: Record<number, number> = {
-        0: 60,
-        1: 155,
-        2: 275,
-        3: Math.min(height - 70, 420)
+        0: 62,
+        1: 160,
+        2: 274,
+        3: Math.min(height - 95, 395)
       };
 
-      // Group by layer for balanced horizontal distribution
       const layerGroups: Record<number, TopologyNode[]> = { 0: [], 1: [], 2: [], 3: [] };
       simNodes.forEach(n => {
         if (layerGroups[n.layer]) {
@@ -387,18 +401,54 @@ const NetworkTopologyD3Component: React.FC = () => {
       Object.entries(layerGroups).forEach(([layerKey, groupNodes]) => {
         const l = parseInt(layerKey, 10);
         const count = groupNodes.length;
-        const totalSpan = Math.min(width - 120, count * 140);
-        const startX = (width - totalSpan) / 2;
-        const step = count > 1 ? totalSpan / (count - 1) : 0;
 
-        groupNodes.forEach((node, idx) => {
-          node.y = layerY[l] || 250;
-          node.x = count === 1 ? width / 2 : startX + idx * step;
-          // Softly anchor hierarchical positions while allowing slight spring dynamics
-          node.fy = node.y;
-        });
+        if (l === 3 && count > 10) {
+          // Distribute end devices cleanly across rows so they never collide or jitter
+          const maxCols = Math.max(6, Math.floor((width - 100) / 88));
+          const rows = Math.ceil(count / maxCols);
+          const rowGap = rows > 2 ? 42 : 54;
+
+          groupNodes.forEach((node, idx) => {
+            const row = Math.floor(idx / maxCols);
+            const col = idx % maxCols;
+            const itemsInRow = row === rows - 1 ? count - row * maxCols : maxCols;
+            const span = Math.min(width - 100, Math.max(1, itemsInRow - 1) * 95);
+            const startX = (width - span) / 2;
+            const step = itemsInRow > 1 ? span / (itemsInRow - 1) : 0;
+
+            node.x = itemsInRow === 1 ? width / 2 : startX + col * step;
+            node.y = (layerY[3] - 12) + row * rowGap;
+            node.fx = node.x;
+            node.fy = node.y;
+            initialPosMap.set(node.id, { x: node.x, y: node.y });
+          });
+        } else {
+          const totalSpan = Math.min(width - 120, Math.max(1, count - 1) * 140);
+          const startX = (width - totalSpan) / 2;
+          const step = count > 1 ? totalSpan / (count - 1) : 0;
+
+          groupNodes.forEach((node, idx) => {
+            node.y = layerY[l] || 250;
+            node.x = count === 1 ? width / 2 : startX + idx * step;
+            node.fx = node.x;
+            node.fy = node.y;
+            initialPosMap.set(node.id, { x: node.x, y: node.y });
+          });
+        }
+      });
+    } else {
+      // Seed force nodes in a calm circle around center to prevent chaotic startup explosions
+      const cx = width / 2;
+      const cy = height / 2;
+      simNodes.forEach((node, idx) => {
+        const angle = (idx / Math.max(1, simNodes.length)) * Math.PI * 2;
+        const r = node.layer === 0 ? 15 : node.layer === 1 ? 75 : node.layer === 2 ? 140 : 210;
+        node.x = cx + Math.cos(angle) * r;
+        node.y = cy + Math.sin(angle) * r;
       });
     }
+
+    initialHierarchicalPosRef.current = initialPosMap;
 
     // Initialize D3 Force Simulation
     const simulation = d3.forceSimulation<TopologyNode, TopologyLink>(simNodes)
@@ -409,13 +459,29 @@ const NetworkTopologyD3Component: React.FC = () => {
           const t = typeof d.target === 'object' ? (d.target as TopologyNode) : null;
           if (s?.layer === 0 && t?.layer === 1) return 90;
           if (s?.layer === 1 && t?.layer === 2) return 110;
-          return 95;
+          return 90;
         })
-        .strength(layoutMode === 'hierarchical' ? 0.6 : 0.8)
+        .strength(layoutMode === 'hierarchical' ? 0 : 0.7)
       )
-      .force('charge', d3.forceManyBody().strength(layoutMode === 'hierarchical' ? -220 : -450))
-      .force('collide', d3.forceCollide().radius(d => (d as TopologyNode).radius + 24))
-      .force('center', layoutMode === 'force' ? d3.forceCenter(width / 2, height / 2) : null);
+      .force('charge', layoutMode === 'hierarchical' ? null : d3.forceManyBody().strength(-360))
+      .force('collide', layoutMode === 'hierarchical' ? null : d3.forceCollide().radius(d => (d as TopologyNode).radius + 22).iterations(2))
+      .force('center', layoutMode === 'force' ? d3.forceCenter(width / 2, height / 2) : null)
+      .alphaDecay(0.05)
+      .velocityDecay(0.55)
+      .alphaMin(0.008);
+
+    // Pre-settle force layout synchronously so it renders calmly with zero erratic jumping
+    if (layoutMode === 'force') {
+      simulation.stop();
+      for (let i = 0; i < 140; i++) {
+        simulation.tick();
+      }
+      simulation.alpha(0.05).restart();
+    } else {
+      // Hierarchical positions are fixed until user drags a node
+      simulation.tick(1);
+      simulation.stop();
+    }
 
     simulationRef.current = simulation;
 
@@ -451,7 +517,7 @@ const NetworkTopologyD3Component: React.FC = () => {
         { label: 'CAPA 1: WAN & BORDE (INTERNET)', y: 35, h: 55, color: '#EAE9E5' },
         { label: 'CAPA 2: CONMUTACIÓN CORE L3', y: 130, h: 60, color: '#F1F0EC' },
         { label: 'CAPA 3: SEGMENTACIÓN & VLANS', y: 245, h: 65, color: '#EAE9E5' },
-        { label: 'CAPA 4: DISPOSITIVOS TERMINALES & HOSTS', y: 380, h: 100, color: '#F6F5F2' }
+        { label: 'CAPA 4: DISPOSITIVOS TERMINALES & HOSTS', y: 350, h: Math.max(135, height - 365), color: '#F6F5F2' }
       ];
 
       const bandGroup = g.append('g').attr('class', 'layer-bands').attr('opacity', 0.5);
@@ -495,11 +561,9 @@ const NetworkTopologyD3Component: React.FC = () => {
       .attr('stroke-dasharray', d => d.status === 'down' ? '4,4' : d.speed.includes('Inter-VLAN') ? '5,3' : 'none')
       .attr('opacity', 0.85);
 
-    // Optional Animated Packet Particles along links
-    let packetGroup: d3.Selection<SVGGElement, unknown, null, undefined> | null = null;
-    if (showTrafficFlow) {
-      packetGroup = g.append('g').attr('class', 'packets');
-    }
+    // Animated Packet Particles Group (managed by dedicated effect)
+    const packetGroup = g.append('g').attr('class', 'packets');
+    packetGroupRef.current = packetGroup;
 
     // Render Nodes Group
     const nodeGroup = g.append('g').attr('class', 'nodes');
@@ -511,22 +575,34 @@ const NetworkTopologyD3Component: React.FC = () => {
       .attr('cursor', 'pointer')
       .call(d3.drag<SVGGElement, TopologyNode>()
         .on('start', (event, d) => {
-          if (!event.active) simulation.alphaTarget(0.3).restart();
+          if (layoutMode === 'force' && !event.active) {
+            simulation.alphaTarget(0.25).restart();
+          }
           d.fx = d.x;
           d.fy = d.y;
         })
         .on('drag', (event, d) => {
           d.fx = event.x;
           d.fy = event.y;
+          d.x = event.x;
+          d.y = event.y;
+          if (layoutMode === 'hierarchical') {
+            nodeElements.attr('transform', n => `translate(${n.x || 0}, ${n.y || 0})`);
+            linkLines
+              .attr('x1', l => (l.source as TopologyNode).x || 0)
+              .attr('y1', l => (l.source as TopologyNode).y || 0)
+              .attr('x2', l => (l.target as TopologyNode).x || 0)
+              .attr('y2', l => (l.target as TopologyNode).y || 0);
+          }
         })
         .on('end', (event, d) => {
-          if (!event.active) simulation.alphaTarget(0);
           if (layoutMode === 'force') {
+            if (!event.active) simulation.alphaTarget(0);
             d.fx = null;
             d.fy = null;
           } else {
-            // Keep user horizontal preference in hierarchical mode
             d.fx = d.x;
+            d.fy = d.y;
           }
         })
       );
@@ -676,12 +752,24 @@ const NetworkTopologyD3Component: React.FC = () => {
         .text(d.ip);
     });
 
-    // Dimming and Opacity based on search/status filters
-    nodeElements.attr('opacity', d => (filteredNodeIds.has(d.id) ? 1 : 0.18));
+    nodeElementsRef.current = nodeElements;
+    linkLinesRef.current = linkLines;
+
+    // Apply initial positions immediately
+    linkLines
+      .attr('x1', d => (d.source as TopologyNode).x || 0)
+      .attr('y1', d => (d.source as TopologyNode).y || 0)
+      .attr('x2', d => (d.target as TopologyNode).x || 0)
+      .attr('y2', d => (d.target as TopologyNode).y || 0);
+    nodeElements.attr('transform', d => `translate(${d.x || 0}, ${d.y || 0})`);
+
+    // Dimming and Opacity based on current search/status filters
+    const activeIds = filteredNodeIdsRef.current;
+    nodeElements.attr('opacity', d => (activeIds.has(d.id) ? 1 : 0.18));
     linkLines.attr('opacity', d => {
       const sId = typeof d.source === 'object' ? (d.source as TopologyNode).id : (d.source as string);
-      const tId = typeof d.target === 'object' ? (d.target as TopologyNode) : (d.target as string);
-      return filteredNodeIds.has(sId) && filteredNodeIds.has(tId as any) ? 0.85 : 0.1;
+      const tId = typeof d.target === 'object' ? (d.target as TopologyNode).id : (d.target as string);
+      return activeIds.has(sId) && activeIds.has(tId as any) ? 0.85 : 0.1;
     });
 
     // Node Interaction Handlers
@@ -728,7 +816,7 @@ const NetworkTopologyD3Component: React.FC = () => {
       })
       .on('click', (_, d) => {
         if (d.device) {
-          setSelectedDevice(d.device);
+          setSelectedDeviceRef.current(d.device);
         }
       });
 
@@ -743,43 +831,73 @@ const NetworkTopologyD3Component: React.FC = () => {
       nodeElements.attr('transform', d => `translate(${d.x || 0}, ${d.y || 0})`);
     });
 
-    // Animated traffic packet particles
-    let packetTimer: d3.Timer | null = null;
-    if (showTrafficFlow && packetGroup) {
-      let t = 0;
-      packetTimer = d3.timer(() => {
-        t = (t + 0.008) % 1;
-        const validLinks = simLinks.filter(l => l.status !== 'down');
-
-        const packets = packetGroup!.selectAll<SVGCircleElement, TopologyLink>('circle')
-          .data(validLinks, l => l.id);
-
-        packets.enter()
-          .append('circle')
-          .attr('r', 2.5)
-          .attr('fill', themeColors.packetColor)
-          .attr('opacity', 0.85)
-          .merge(packets)
-          .attr('cx', l => {
-            const s = l.source as TopologyNode;
-            const target = l.target as TopologyNode;
-            return (s.x || 0) + ((target.x || 0) - (s.x || 0)) * t;
-          })
-          .attr('cy', l => {
-            const s = l.source as TopologyNode;
-            const target = l.target as TopologyNode;
-            return (s.y || 0) + ((target.y || 0) - (s.y || 0)) * t;
-          });
-
-        packets.exit().remove();
-      });
-    }
-
     return () => {
       simulation.stop();
-      if (packetTimer) packetTimer.stop();
+      nodeElementsRef.current = null;
+      linkLinesRef.current = null;
+      packetGroupRef.current = null;
     };
-  }, [nodes, links, dimensions, layoutMode, theme, themeColors, filteredNodeIds, showTrafficFlow, setSelectedDevice]);
+  }, [nodes, links, dimensions, layoutMode, theme, themeColors]);
+
+  // Lightweight Filter Dimming Effect (no SVG rebuild, no simulation restart)
+  useEffect(() => {
+    if (!nodeElementsRef.current || !linkLinesRef.current) return;
+    nodeElementsRef.current.attr('opacity', d => (filteredNodeIds.has(d.id) ? 1 : 0.18));
+    linkLinesRef.current.attr('opacity', d => {
+      const sId = typeof d.source === 'object' ? (d.source as TopologyNode).id : (d.source as string);
+      const tId = typeof d.target === 'object' ? (d.target as TopologyNode).id : (d.target as string);
+      return filteredNodeIds.has(sId) && filteredNodeIds.has(tId as any) ? 0.85 : 0.1;
+    });
+  }, [filteredNodeIds]);
+
+  // Lightweight Traffic Packet Particles Effect (decoupled from physics simulation)
+  useEffect(() => {
+    const packetGroup = packetGroupRef.current;
+    if (!packetGroup) return;
+
+    if (!showTrafficFlow) {
+      packetGroup.selectAll('*').remove();
+      return;
+    }
+
+    let t = 0;
+    const packetTimer = d3.timer(() => {
+      t = (t + 0.005) % 1;
+      const activeIds = filteredNodeIdsRef.current;
+      const validLinks = simLinksRef.current.filter(l => {
+        if (l.status === 'down') return false;
+        const sId = typeof l.source === 'object' ? (l.source as TopologyNode).id : (l.source as string);
+        const tId = typeof l.target === 'object' ? (l.target as TopologyNode).id : (l.target as string);
+        return activeIds.has(sId) && activeIds.has(tId);
+      });
+
+      const packets = packetGroup.selectAll<SVGCircleElement, TopologyLink>('circle')
+        .data(validLinks, l => l.id);
+
+      packets.enter()
+        .append('circle')
+        .attr('r', 2.5)
+        .attr('fill', themeColors.packetColor)
+        .attr('opacity', 0.85)
+        .merge(packets)
+        .attr('cx', l => {
+          const s = l.source as TopologyNode;
+          const target = l.target as TopologyNode;
+          return (s.x || 0) + ((target.x || 0) - (s.x || 0)) * t;
+        })
+        .attr('cy', l => {
+          const s = l.source as TopologyNode;
+          const target = l.target as TopologyNode;
+          return (s.y || 0) + ((target.y || 0) - (s.y || 0)) * t;
+        });
+
+      packets.exit().remove();
+    });
+
+    return () => {
+      packetTimer.stop();
+    };
+  }, [showTrafficFlow, themeColors, nodes, links, dimensions, layoutMode]);
 
   // Zoom control callbacks
   const handleZoomIn = () => {
@@ -801,8 +919,26 @@ const NetworkTopologyD3Component: React.FC = () => {
   };
 
   const handleReheat = () => {
-    if (simulationRef.current) {
-      simulationRef.current.alpha(0.8).restart();
+    if (layoutMode === 'hierarchical') {
+      simNodesRef.current.forEach(n => {
+        const pos = initialHierarchicalPosRef.current.get(n.id);
+        if (pos) {
+          n.x = pos.x;
+          n.y = pos.y;
+          n.fx = pos.x;
+          n.fy = pos.y;
+        }
+      });
+      if (nodeElementsRef.current && linkLinesRef.current) {
+        nodeElementsRef.current.transition().duration(300).attr('transform', d => `translate(${d.x || 0}, ${d.y || 0})`);
+        linkLinesRef.current.transition().duration(300)
+          .attr('x1', d => (d.source as TopologyNode).x || 0)
+          .attr('y1', d => (d.source as TopologyNode).y || 0)
+          .attr('x2', d => (d.target as TopologyNode).x || 0)
+          .attr('y2', d => (d.target as TopologyNode).y || 0);
+      }
+    } else if (simulationRef.current) {
+      simulationRef.current.alpha(0.5).restart();
     }
   };
 
@@ -814,7 +950,7 @@ const NetworkTopologyD3Component: React.FC = () => {
   return (
     <div
       ref={containerRef}
-      className={`bg-[#FFFFFF] border border-[#141414] rounded-sm flex flex-col transition-all duration-300 relative ${
+      className={`bg-[#FFFFFF] border border-[#141414] rounded-sm flex flex-col relative ${
         isExpanded ? 'fixed inset-4 z-50 shadow-2xl overflow-hidden' : 'w-full'
       }`}
     >
@@ -966,7 +1102,7 @@ const NetworkTopologyD3Component: React.FC = () => {
       </div>
 
       {/* SVG Canvas Stage */}
-      <div className="relative flex-1 bg-[#FAF9F5] overflow-hidden" style={{ minHeight: isExpanded ? '640px' : '480px' }}>
+      <div ref={stageRef} className="relative flex-1 bg-[#FAF9F5] overflow-hidden" style={{ height: `${dimensions.height}px` }}>
         <svg
           ref={svgRef}
           width={dimensions.width}
