@@ -723,6 +723,7 @@ export const ThresholdConfigPanel: React.FC<ThresholdConfigPanelProps> = ({ onOp
                   >
                     <option value="all">Todos los Dispositivos</option>
                     <option value="switch_router">Switches y Routers</option>
+                    <option value="onu">ONUs (Fibra Óptica)</option>
                     <option value="server_pc">Servidores y Hosts</option>
                     <option value="ups">Sistemas de Energía UPS</option>
                     <option value="printer">Impresoras de Red</option>

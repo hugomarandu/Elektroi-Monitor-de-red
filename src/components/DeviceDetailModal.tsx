@@ -185,6 +185,7 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
               {device.type === 'ip_phone' && <PhoneCall className="w-5 h-5" />}
               {device.type === 'printer' && <Printer className="w-5 h-5" />}
               {device.type === 'ups' && <BatteryCharging className="w-5 h-5" />}
+              {device.type === 'onu' && <Radio className="w-5 h-5" />}
             </div>
             <div>
               <div className="flex items-center space-x-2.5">

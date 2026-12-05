@@ -148,6 +148,7 @@ export const DiscoveryScanner: React.FC = () => {
       case 'ip_phone': return <PhoneCall className="w-3.5 h-3.5 text-[#141414]" />;
       case 'printer': return <Printer className="w-3.5 h-3.5 text-[#141414]" />;
       case 'ups': return <BatteryCharging className="w-3.5 h-3.5 text-[#141414]" />;
+      case 'onu': return <Radio className="w-3.5 h-3.5 text-[#141414]" />;
     }
   };
 

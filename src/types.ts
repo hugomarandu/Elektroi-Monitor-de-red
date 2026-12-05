@@ -1,4 +1,4 @@
-export type DeviceType = 'switch_router' | 'server_pc' | 'ip_phone' | 'printer' | 'ups';
+export type DeviceType = 'switch_router' | 'server_pc' | 'ip_phone' | 'printer' | 'ups' | 'onu';
 
 // Perfiles de Disponibilidad para Reglas de Alerta
 export type AvailabilityProfile = 

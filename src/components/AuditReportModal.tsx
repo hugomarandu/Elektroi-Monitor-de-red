@@ -236,6 +236,7 @@ export const AuditReportModal: React.FC<AuditReportModalProps> = ({
                   >
                     <option value="all">Todos los Tipos ({devices.length} equipos)</option>
                     <option value="switch_router">Switches & Routers</option>
+                    <option value="onu">ONUs (Fibra Óptica)</option>
                     <option value="server_pc">Servidores & PCs</option>
                     <option value="ip_phone">Teléfonos IP</option>
                     <option value="printer">Impresoras</option>

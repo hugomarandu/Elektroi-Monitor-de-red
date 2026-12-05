@@ -38,7 +38,7 @@ export interface ScannedHost {
   latencyMs: number;
   hostname?: string;
   openPorts: number[];
-  suggestedType: 'switch_router' | 'server_pc' | 'ip_phone' | 'printer' | 'ups';
+  suggestedType: 'switch_router' | 'server_pc' | 'ip_phone' | 'printer' | 'ups' | 'onu';
   vendorGuess?: string;
 }
 

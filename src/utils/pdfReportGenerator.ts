@@ -29,7 +29,8 @@ const DEVICE_TYPE_LABELS: Record<DeviceType, string> = {
   server_pc: 'Servidor / PC',
   ip_phone: 'Teléfono IP VoIP',
   printer: 'Impresora de Red',
-  ups: 'Sistema UPS / SAI'
+  ups: 'Sistema UPS / SAI',
+  onu: 'ONU (Fibra Óptica)'
 };
 
 /**

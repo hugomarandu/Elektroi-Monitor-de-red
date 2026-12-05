@@ -141,6 +141,8 @@ SysDescr:       ${diagnosticData.snmp.sysDescr || 'N/A'}
         return <PhoneCall className="w-5 h-5 text-[#4F46E5]" />;
       case 'printer':
         return <Printer className="w-5 h-5 text-[#7C3AED]" />;
+      case 'onu':
+        return <Radio className="w-5 h-5 text-[#10B981]" />;
       default:
         return <Radio className="w-5 h-5 text-[#555555]" />;
     }

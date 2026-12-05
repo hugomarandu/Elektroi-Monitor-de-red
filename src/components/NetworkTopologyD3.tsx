@@ -169,6 +169,7 @@ const NetworkTopologyD3Component: React.FC = () => {
         layerName = dev.type === 'server_pc' ? 'Servidor de Producción'
           : dev.type === 'ip_phone' ? 'Telefonía VoIP'
           : dev.type === 'printer' ? 'Impresora de Red'
+          : dev.type === 'onu' ? 'ONU (Fibra Óptica)'
           : 'Sistema UPS Crítico';
         radius = 20;
       }
@@ -634,6 +635,12 @@ const NetworkTopologyD3Component: React.FC = () => {
         iconGroup.append('rect').attr('x', 2).attr('y', 4).attr('width', 12).attr('height', 8).attr('rx', 1).attr('fill', 'none').attr('stroke', iconColor).attr('stroke-width', 1.2);
         iconGroup.append('path').attr('d', 'M14 6v4').attr('stroke', iconColor).attr('stroke-width', 1.5);
         iconGroup.append('path').attr('d', 'M6 8h4').attr('stroke', iconColor).attr('stroke-width', 1.5);
+      } else if (d.rawType === 'onu') {
+        // Optical network unit icon
+        iconGroup.append('rect').attr('x', 2).attr('y', 5).attr('width', 12).attr('height', 6).attr('rx', 1).attr('fill', 'none').attr('stroke', iconColor).attr('stroke-width', 1.2);
+        iconGroup.append('circle').attr('cx', 5).attr('cy', 8).attr('r', 1).attr('fill', iconColor);
+        iconGroup.append('path').attr('d', 'M8 8h4').attr('stroke', iconColor).attr('stroke-width', 1.2);
+        iconGroup.append('path').attr('d', 'M11 2l2 3').attr('stroke', iconColor).attr('stroke-width', 1.2);
       }
 
       // Small Status Dot

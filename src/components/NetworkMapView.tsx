@@ -278,7 +278,7 @@ export const NetworkMapView: React.FC = () => {
         radius = 26;
       } else {
         layer = 3;
-        layerName = dev.type === 'ip_phone' ? 'Telefonía VoIP' : 'Periférico de Red';
+        layerName = dev.type === 'ip_phone' ? 'Telefonía VoIP' : dev.type === 'onu' ? 'Acceso Fibra / ONU' : 'Periférico de Red';
         radius = 22;
       }
 
@@ -698,6 +698,7 @@ export const NetworkMapView: React.FC = () => {
       else if (typeFilter === 'ups') matchesType = n.type === 'ups';
       else if (typeFilter === 'phones') matchesType = n.type === 'ip_phone';
       else if (typeFilter === 'printers') matchesType = n.type === 'printer';
+      else if (typeFilter === 'onus') matchesType = n.type === 'onu';
 
       return matchesSearch && matchesStatus && matchesType;
     });
@@ -873,6 +874,8 @@ export const NetworkMapView: React.FC = () => {
         return <Printer className="w-4 h-4" />;
       case 'ups':
         return <BatteryCharging className="w-4 h-4" />;
+      case 'onu':
+        return <Radio className="w-4 h-4" />;
     }
   };
 
@@ -1109,7 +1112,8 @@ export const NetworkMapView: React.FC = () => {
               { id: 'servers', label: 'Servidores' },
               { id: 'ups', label: 'UPS' },
               { id: 'phones', label: 'Telefonía IP' },
-              { id: 'printers', label: 'Impresoras' }
+              { id: 'printers', label: 'Impresoras' },
+              { id: 'onus', label: 'ONUs' }
             ].map(item => (
               <button
                 key={item.id}
@@ -1589,7 +1593,7 @@ export const NetworkMapView: React.FC = () => {
                         fontFamily="serif"
                         fontWeight="bold"
                       >
-                        {node.isRouter ? 'R' : node.type === 'switch_router' ? 'SW' : node.type === 'server_pc' ? 'SRV' : node.type === 'ups' ? 'UPS' : node.type === 'ip_phone' ? 'TEL' : 'PRN'}
+                        {node.isRouter ? 'R' : node.type === 'switch_router' ? 'SW' : node.type === 'server_pc' ? 'SRV' : node.type === 'ups' ? 'UPS' : node.type === 'ip_phone' ? 'TEL' : node.type === 'onu' ? 'ONU' : 'PRN'}
                       </text>
 
                       {/* Device Name Label Box */}

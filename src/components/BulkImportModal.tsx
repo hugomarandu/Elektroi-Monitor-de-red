@@ -147,6 +147,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({ isOpen, onClos
           else if (typeStr.includes('ups') || typeStr.includes('bateria')) customType = 'ups';
           else if (typeStr.includes('phone') || typeStr.includes('tel')) customType = 'ip_phone';
           else if (typeStr.includes('print') || typeStr.includes('imp')) customType = 'printer';
+          else if (typeStr.includes('onu') || typeStr.includes('ont') || typeStr.includes('gpon')) customType = 'onu';
         }
 
         const customVendor = tokens[3] || defaultVendor;
@@ -483,6 +484,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({ isOpen, onClos
                     className="w-full p-1.5 bg-[#FFFFFF] border border-[#141414]/40 rounded-xs text-xs font-serif text-[#141414]"
                   >
                     <option value="switch_router">Switch / Router</option>
+                    <option value="onu">ONU (Fibra Óptica / GPON)</option>
                     <option value="server_pc">Servidor & PC</option>
                     <option value="ups">Sistema UPS</option>
                     <option value="ip_phone">Teléfono IP</option>

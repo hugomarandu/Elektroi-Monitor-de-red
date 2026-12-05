@@ -14,6 +14,7 @@ import {
   Activity,
   Zap,
   Wifi,
+  Radio,
   X,
   RotateCw,
   RotateCcw,
@@ -45,7 +46,8 @@ export type ExtendedDeviceCategory =
   | 'ups'
   | 'server_pc'
   | 'ip_phone'
-  | 'printer';
+  | 'printer'
+  | 'onu';
 
 export function isRouterDevice(dev: NetworkDevice): boolean {
   if (dev.type !== 'switch_router') return false;
@@ -116,6 +118,7 @@ function parseSmartQuery(query: string): ParsedQuery {
       else if (val.includes('serv') || val.includes('pc')) explicitType = 'server_pc';
       else if (val.includes('phone') || val.includes('tel') || val.includes('voip')) explicitType = 'ip_phone';
       else if (val.includes('print') || val.includes('imp')) explicitType = 'printer';
+      else if (val.includes('onu') || val.includes('ont') || val.includes('gpon') || val.includes('fibra')) explicitType = 'onu';
     } else if (token.startsWith('status:') || token.startsWith('estado:')) {
       const val = token.split(':')[1] || '';
       if (val.includes('mant') || val.includes('maint')) explicitStatus = 'maintenance';
@@ -263,7 +266,7 @@ export const DeviceList: React.FC = () => {
   // Smart category state (extends filterType to distinguish switches vs routers)
   const [extendedFilterType, setExtendedFilterType] = useState<ExtendedDeviceCategory>(() => {
     if (filterType === 'all') return 'all';
-    if (filterType === 'ups' || filterType === 'server_pc' || filterType === 'ip_phone' || filterType === 'printer') {
+    if (filterType === 'ups' || filterType === 'server_pc' || filterType === 'ip_phone' || filterType === 'printer' || filterType === 'onu') {
       return filterType;
     }
     return 'all';
@@ -273,7 +276,7 @@ export const DeviceList: React.FC = () => {
   useEffect(() => {
     if (filterType === 'all') {
       setExtendedFilterType('all');
-    } else if (filterType === 'ups' || filterType === 'server_pc' || filterType === 'ip_phone' || filterType === 'printer') {
+    } else if (filterType === 'ups' || filterType === 'server_pc' || filterType === 'ip_phone' || filterType === 'printer' || filterType === 'onu') {
       setExtendedFilterType(filterType);
     }
   }, [filterType]);
@@ -312,6 +315,7 @@ export const DeviceList: React.FC = () => {
         server_pc: devices.filter(d => d.type === 'server_pc').length,
         ip_phone: devices.filter(d => d.type === 'ip_phone').length,
         printer: devices.filter(d => d.type === 'printer').length,
+        onu: devices.filter(d => d.type === 'onu').length,
       },
       byStatus: {
         all: devices.length,
@@ -379,6 +383,7 @@ export const DeviceList: React.FC = () => {
           const isTermServer = term === 'server' || term === 'servidor' || term === 'pc';
           const isTermPhone = term === 'phone' || term === 'telefono' || term === 'teléfono' || term === 'voip';
           const isTermPrinter = term === 'printer' || term === 'impresora';
+          const isTermOnu = term === 'onu' || term === 'ont' || term === 'gpon' || term === 'fibra';
 
           const isTermOnline = term === 'online' || term === 'enlinea' || term === 'up' || term === 'activo';
           const isTermOffline = term === 'offline' || term === 'caido' || term === 'caído' || term === 'down';
@@ -392,6 +397,7 @@ export const DeviceList: React.FC = () => {
           else if (isTermServer && dev.type === 'server_pc') matched = true;
           else if (isTermPhone && dev.type === 'ip_phone') matched = true;
           else if (isTermPrinter && dev.type === 'printer') matched = true;
+          else if (isTermOnu && dev.type === 'onu') matched = true;
           else if (isTermOnline && dev.status === 'online') matched = true;
           else if (isTermOffline && (dev.status === 'offline' || dev.status === 'critical')) matched = true;
           else if (isTermWarning && dev.status === 'warning') matched = true;
@@ -498,6 +504,8 @@ export const DeviceList: React.FC = () => {
         return <Printer className="w-4 h-4 text-[#141414]" />;
       case 'ups':
         return <BatteryCharging className="w-4 h-4 text-[#141414]" />;
+      case 'onu':
+        return <Radio className="w-4 h-4 text-[#141414]" />;
     }
   };
 
@@ -566,6 +574,7 @@ export const DeviceList: React.FC = () => {
     { key: 'server_pc', label: 'Servidores & PCs', icon: <Server className="w-3.5 h-3.5" />, count: counts.byCategory.server_pc },
     { key: 'ip_phone', label: 'Teléfonos IP', icon: <PhoneCall className="w-3.5 h-3.5" />, count: counts.byCategory.ip_phone },
     { key: 'printer', label: 'Impresoras', icon: <Printer className="w-3.5 h-3.5" />, count: counts.byCategory.printer },
+    { key: 'onu', label: 'ONUs', icon: <Radio className="w-3.5 h-3.5" />, count: counts.byCategory.onu },
   ];
 
   // Visual options for Smart Status filter pills
@@ -1078,6 +1087,8 @@ export const DeviceList: React.FC = () => {
                       ? 'Servidor / PC'
                       : dev.type === 'ip_phone'
                       ? 'Teléfono IP'
+                      : dev.type === 'onu'
+                      ? 'ONU'
                       : 'Impresora'}
                   </td>
                   <td className="px-4 py-2.5 font-mono text-[#141414] font-bold">
@@ -1207,6 +1218,7 @@ export const DeviceList: React.FC = () => {
                   className="w-full bg-[#FFFFFF] border border-[#141414] rounded-sm px-3 py-1.5 font-serif text-[#141414] focus:outline-none"
                 >
                   <option value="switch_router">Switch / Router / Firewall</option>
+                  <option value="onu">ONU (Fibra Óptica / GPON)</option>
                   <option value="server_pc">Servidor Linux/Windows / PC</option>
                   <option value="ip_phone">Teléfono IP / PBX</option>
                   <option value="printer">Impresora de Red</option>

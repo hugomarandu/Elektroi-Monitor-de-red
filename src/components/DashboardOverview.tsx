@@ -17,7 +17,8 @@ import {
   History,
   ArrowUpDown,
   FileText,
-  RefreshCw
+  RefreshCw,
+  Radio
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -308,7 +309,7 @@ const CategoryFilterPills = React.memo<{
         </span>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
         {/* All */}
         <button
           id="filter-type-all"
@@ -439,6 +440,28 @@ const CategoryFilterPills = React.memo<{
           </div>
           <div className="mt-1.5 text-xs font-serif font-bold">Sistemas UPS</div>
           <div className={`text-[10px] ${filterType === 'ups' ? 'text-[#CCCCCC]' : 'text-[#666666]'}`}>Batería, Línea AC</div>
+        </button>
+
+        {/* ONUs */}
+        <button
+          id="filter-type-onu"
+          onClick={() => setFilterType('onu')}
+          className={`p-2 rounded-sm border text-left transition-all cursor-pointer ${
+            filterType === 'onu'
+              ? 'bg-[#141414] border-[#141414] text-[#FFFFFF]'
+              : 'bg-[#F6F5F2] border-[#141414]/20 text-[#141414] hover:border-[#141414]'
+          }`}
+        >
+          <div className="flex items-center justify-between">
+            <Radio className={`w-3.5 h-3.5 ${filterType === 'onu' ? 'text-[#FFFFFF]' : 'text-[#141414]'}`} />
+            <span className={`font-mono text-xs font-bold px-1.5 py-0.2 rounded-sm ${
+              filterType === 'onu' ? 'bg-[#FFFFFF] text-[#141414]' : 'bg-[#EAE9E5] text-[#141414]'
+            }`}>
+              {categoryCounts.onu}
+            </span>
+          </div>
+          <div className="mt-1.5 text-xs font-serif font-bold">ONUs</div>
+          <div className={`text-[10px] ${filterType === 'onu' ? 'text-[#CCCCCC]' : 'text-[#666666]'}`}>Fibra GPON</div>
         </button>
       </div>
     </div>
@@ -812,6 +835,7 @@ export const DashboardOverview: React.FC = () => {
     ip_phone: devices.filter(d => d.type === 'ip_phone').length,
     printer: devices.filter(d => d.type === 'printer').length,
     ups: devices.filter(d => d.type === 'ups').length,
+    onu: devices.filter(d => d.type === 'onu').length,
   }), [devices]);
 
   const handleAlertsClick = useCallback(() => {
