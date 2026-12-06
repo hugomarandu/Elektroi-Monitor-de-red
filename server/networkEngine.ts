@@ -151,30 +151,25 @@ export function pingHost(
           });
         }
 
-        
-        // ICMP failed: try TCP port 80 first, then 8080
+        // ICMP failed: try TCP port 80 and 8080 in parallel
         (async () => {
           try {
-            // First, check port 80
-            let tcpResult = await checkTcpPort(cleanHost, 80, 1000);
-            let port = 80;
+            const [tcp80, tcp8080] = await Promise.all([
+              checkTcpPort(cleanHost, 80, 800),
+              checkTcpPort(cleanHost, 8080, 800)
+            ]);
+            const openResult = tcp80.open ? tcp80 : tcp8080.open ? tcp8080 : null;
 
-            // If port 80 is closed or unreachable, check port 8080
-            if (!tcpResult.open) {
-              tcpResult = await checkTcpPort(cleanHost, 8080, 1000);
-              port = 8080;
-            }
-
-            if (tcpResult.open) {
+            if (openResult) {
               return resolve({
                 host: cleanHost,
                 online: true,
-                latencyMs: tcpResult.latencyMs,
-                minLatencyMs: tcpResult.latencyMs,
-                maxLatencyMs: tcpResult.latencyMs,
+                latencyMs: openResult.latencyMs,
+                minLatencyMs: openResult.latencyMs,
+                maxLatencyMs: openResult.latencyMs,
                 packetLossPercent: 0,
                 jitterMs: 0.5,
-                rawOutput: `ICMP sin respuesta; TCP/${port} respondió en ${tcpResult.latencyMs}ms`
+                rawOutput: `ICMP sin respuesta; TCP/${openResult.port} respondió en ${openResult.latencyMs}ms`
               });
             }
 

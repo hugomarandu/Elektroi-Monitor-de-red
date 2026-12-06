@@ -12,7 +12,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -25,61 +25,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:31",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:49",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:59",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:09",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:13",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:16",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:04",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:11",
-          "latency": 0,
-          "loss": 100
-        },
         {
           "time": "09:12:15",
           "latency": 0,
@@ -147,6 +92,61 @@
         },
         {
           "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
           "latency": 0,
           "loss": 100
         }
@@ -167,7 +167,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -180,61 +180,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:31",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:49",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:59",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:09",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:13",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:16",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:04",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:11",
-          "latency": 0,
-          "loss": 100
-        },
         {
           "time": "09:12:15",
           "latency": 0,
@@ -302,6 +247,61 @@
         },
         {
           "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
           "latency": 0,
           "loss": 100
         }
@@ -322,7 +322,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "modo_descanso",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "scheduled_sleep",
     "sleepScheduleEnabled": true,
@@ -335,61 +335,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:32",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:49",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:59",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:09",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:13",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:16",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:04",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:11",
-          "latency": 0,
-          "loss": 100
-        },
         {
           "time": "09:12:15",
           "latency": 0,
@@ -459,10 +404,65 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
-    "sleepStatusNote": "Modo Descanso (Fin de Semana - Sábado)"
+    "sleepStatusNote": "Modo Descanso (Fin de Semana - Domingo)"
   },
   {
     "id": "dev-1788980894646",
@@ -477,7 +477,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 0,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -490,61 +490,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:31",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:49",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:59",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:09",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:13",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:16",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:04",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:11",
-          "latency": 0,
-          "loss": 100
-        },
         {
           "time": "09:12:15",
           "latency": 0,
@@ -612,6 +557,61 @@
         },
         {
           "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
           "latency": 0,
           "loss": 100
         }
@@ -632,7 +632,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -645,61 +645,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:31",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:49",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:59",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:09",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:13",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:16",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:04",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:11",
-          "latency": 0,
-          "loss": 100
-        },
         {
           "time": "09:12:15",
           "latency": 0,
@@ -767,6 +712,61 @@
         },
         {
           "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
           "latency": 0,
           "loss": 100
         }
@@ -787,7 +787,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 0,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -800,61 +800,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:31",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 20,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 6,
-          "loss": 0
-        },
-        {
-          "time": "09:11:06",
-          "latency": 10,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 57,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 32,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 12,
-          "loss": 0
-        },
-        {
-          "time": "09:12:09",
-          "latency": 14,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 8,
@@ -922,6 +867,61 @@
         },
         {
           "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
           "latency": 0,
           "loss": 100
         }
@@ -942,7 +942,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 0,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -955,61 +955,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:31",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:49",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:59",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:09",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:13",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:16",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:04",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:11",
-          "latency": 0,
-          "loss": 100
-        },
         {
           "time": "09:12:15",
           "latency": 0,
@@ -1077,6 +1022,61 @@
         },
         {
           "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
           "latency": 0,
           "loss": 100
         }
@@ -1097,7 +1097,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -1110,61 +1110,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:31",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:49",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:59",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:09",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:13",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:16",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:04",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:11",
-          "latency": 0,
-          "loss": 100
-        },
         {
           "time": "09:12:15",
           "latency": 0,
@@ -1232,6 +1177,61 @@
         },
         {
           "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
           "latency": 0,
           "loss": 100
         }
@@ -1252,7 +1252,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "modo_descanso",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "scheduled_sleep",
     "sleepScheduleEnabled": true,
@@ -1265,61 +1265,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:32",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:49",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:59",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:09",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:13",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:16",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:04",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:11",
-          "latency": 0,
-          "loss": 100
-        },
         {
           "time": "09:12:15",
           "latency": 0,
@@ -1389,10 +1334,65 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
-    "sleepStatusNote": "Modo Descanso (Fin de Semana - Sábado)"
+    "sleepStatusNote": "Modo Descanso (Fin de Semana - Domingo)"
   },
   {
     "id": "dev-1789398684585",
@@ -1407,7 +1407,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -1420,61 +1420,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:31",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:49",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:59",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:09",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:13",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:16",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:04",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:11",
-          "latency": 0,
-          "loss": 100
-        },
         {
           "time": "09:12:15",
           "latency": 0,
@@ -1542,6 +1487,61 @@
         },
         {
           "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
           "latency": 0,
           "loss": 100
         }
@@ -1562,7 +1562,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -1575,61 +1575,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:32",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:49",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:59",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:09",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:13",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:16",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:04",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:11",
-          "latency": 0,
-          "loss": 100
-        },
         {
           "time": "09:12:15",
           "latency": 0,
@@ -1697,6 +1642,61 @@
         },
         {
           "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
           "latency": 0,
           "loss": 100
         }
@@ -1717,7 +1717,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "modo_descanso",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "scheduled_sleep",
     "sleepScheduleEnabled": true,
@@ -1730,61 +1730,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:31",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:49",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:59",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:09",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:13",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:16",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:04",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:11",
-          "latency": 0,
-          "loss": 100
-        },
         {
           "time": "09:12:15",
           "latency": 0,
@@ -1854,10 +1799,65 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
-    "sleepStatusNote": "Modo Descanso (Fin de Semana - Sábado)"
+    "sleepStatusNote": "Modo Descanso (Fin de Semana - Domingo)"
   },
   {
     "id": "dev-1789411387290",
@@ -1872,7 +1872,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -1885,61 +1885,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:31",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 23,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 22,
-          "loss": 0
-        },
-        {
-          "time": "09:11:06",
-          "latency": 11,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 57,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 29,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 13,
-          "loss": 0
-        },
-        {
-          "time": "09:12:09",
-          "latency": 6,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 8,
@@ -2007,6 +1952,61 @@
         },
         {
           "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
           "latency": 0,
           "loss": 100
         }
@@ -2027,7 +2027,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 0,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -2040,61 +2040,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:31",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:49",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:59",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:09",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:13",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:11:16",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:04",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:12:11",
-          "latency": 0,
-          "loss": 100
-        },
         {
           "time": "09:12:15",
           "latency": 0,
@@ -2164,6 +2109,61 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
@@ -2182,7 +2182,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 0,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -2195,61 +2195,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:31",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 22,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 17,
-          "loss": 0
-        },
-        {
-          "time": "09:11:06",
-          "latency": 11,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 57,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 34,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 15,
-          "loss": 0
-        },
-        {
-          "time": "09:12:09",
-          "latency": 2,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 8,
@@ -2317,6 +2262,61 @@
         },
         {
           "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
           "latency": 0,
           "loss": 100
         }
@@ -2337,7 +2337,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -2350,61 +2350,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:32",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 21,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 11,
-          "loss": 0
-        },
-        {
-          "time": "09:11:06",
-          "latency": 12,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 55,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 33,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 15,
-          "loss": 0
-        },
-        {
-          "time": "09:12:09",
-          "latency": 12,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 9,
@@ -2472,6 +2417,61 @@
         },
         {
           "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
           "latency": 0,
           "loss": 100
         }
@@ -2492,7 +2492,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -2505,61 +2505,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:32",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 21,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 13,
-          "loss": 0
-        },
-        {
-          "time": "09:11:06",
-          "latency": 15,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 58,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 9,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 19,
-          "loss": 0
-        },
-        {
-          "time": "09:12:09",
-          "latency": 5,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 8,
@@ -2629,6 +2574,61 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
@@ -2647,7 +2647,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -2660,61 +2660,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:32",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 21,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 9,
-          "loss": 0
-        },
-        {
-          "time": "09:11:07",
-          "latency": 4,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 59,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 33,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 14,
-          "loss": 0
-        },
-        {
-          "time": "09:12:09",
-          "latency": 7,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 8,
@@ -2784,6 +2729,61 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
@@ -2802,7 +2802,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -2815,61 +2815,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:31",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 20,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 10,
-          "loss": 0
-        },
-        {
-          "time": "09:11:06",
-          "latency": 10,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 55,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 11,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 14,
-          "loss": 0
-        },
-        {
-          "time": "09:12:09",
-          "latency": 5,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 10,
@@ -2939,6 +2884,61 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
@@ -2957,7 +2957,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -2970,61 +2970,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:31",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 20,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 13,
-          "loss": 0
-        },
-        {
-          "time": "09:11:06",
-          "latency": 16,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 60,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 36,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 15,
-          "loss": 0
-        },
-        {
-          "time": "09:12:09",
-          "latency": 3,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 9,
@@ -3094,6 +3039,61 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
@@ -3112,7 +3112,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -3125,61 +3125,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:32",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 17,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 1,
-          "loss": 0
-        },
-        {
-          "time": "09:11:06",
-          "latency": 16,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 60,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 12,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 19,
-          "loss": 0
-        },
-        {
-          "time": "09:12:09",
-          "latency": 6,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 10,
@@ -3249,6 +3194,61 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:26 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
@@ -3267,7 +3267,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -3280,61 +3280,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:32",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 18,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 14,
-          "loss": 0
-        },
-        {
-          "time": "09:11:06",
-          "latency": 10,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 60,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 3,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 15,
-          "loss": 0
-        },
-        {
-          "time": "09:12:09",
-          "latency": 4,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 9,
@@ -3404,6 +3349,61 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
@@ -3422,7 +3422,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -3435,61 +3435,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:32",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 26,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 6,
-          "loss": 0
-        },
-        {
-          "time": "09:11:06",
-          "latency": 16,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 62,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 43,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 15,
-          "loss": 0
-        },
-        {
-          "time": "09:12:09",
-          "latency": 5,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 11,
@@ -3559,6 +3504,61 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
@@ -3577,7 +3577,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -3590,61 +3590,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:32",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 28,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 1,
-          "loss": 0
-        },
-        {
-          "time": "09:11:06",
-          "latency": 12,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 62,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 40,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 15,
-          "loss": 0
-        },
-        {
-          "time": "09:12:09",
-          "latency": 15,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 12,
@@ -3714,6 +3659,61 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
@@ -3732,7 +3732,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -3745,61 +3745,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:32",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 18,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 17,
-          "loss": 0
-        },
-        {
-          "time": "09:11:07",
-          "latency": 4,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 4,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 46,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 16,
-          "loss": 0
-        },
-        {
-          "time": "09:12:09",
-          "latency": 5,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 10,
@@ -3869,6 +3814,61 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
@@ -3887,7 +3887,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -3900,61 +3900,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:32",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 29,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 3,
-          "loss": 0
-        },
-        {
-          "time": "09:11:07",
-          "latency": 4,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 4,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 6,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 15,
-          "loss": 0
-        },
-        {
-          "time": "09:12:09",
-          "latency": 6,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 11,
@@ -4024,6 +3969,61 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
@@ -4042,7 +4042,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -4055,61 +4055,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:32",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 19,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 6,
-          "loss": 0
-        },
-        {
-          "time": "09:11:07",
-          "latency": 7,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 3,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 41,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 17,
-          "loss": 0
-        },
-        {
-          "time": "09:12:09",
-          "latency": 3,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 14,
@@ -4179,6 +4124,61 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
@@ -4197,7 +4197,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -4210,61 +4210,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:32",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 19,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 3,
-          "loss": 0
-        },
-        {
-          "time": "09:11:07",
-          "latency": 5,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 4,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 33,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 18,
-          "loss": 0
-        },
-        {
-          "time": "09:12:10",
-          "latency": 33,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 2,
@@ -4334,6 +4279,61 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
@@ -4352,7 +4352,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -4365,61 +4365,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:32",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 19,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 4,
-          "loss": 0
-        },
-        {
-          "time": "09:11:07",
-          "latency": 6,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 2,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 26,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 31,
-          "loss": 0
-        },
-        {
-          "time": "09:12:10",
-          "latency": 34,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 2,
@@ -4489,6 +4434,61 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:36 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
@@ -4507,7 +4507,7 @@
     "rackPosition": "Rack 1 - U12",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -4520,61 +4520,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:32",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:33",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 18,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 13,
-          "loss": 0
-        },
-        {
-          "time": "09:11:07",
-          "latency": 7,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 13,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 42,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 4,
-          "loss": 0
-        },
-        {
-          "time": "09:12:09",
-          "latency": 7,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 15,
@@ -4644,6 +4589,61 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:06 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
@@ -4662,7 +4662,7 @@
     "rackPosition": "Auto",
     "status": "offline",
     "uptimeDays": 0,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -4675,61 +4675,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:26",
-          "latency": 13,
-          "loss": 0
-        },
-        {
-          "time": "08:31:29",
-          "latency": 12,
-          "loss": 0
-        },
-        {
-          "time": "08:31:31",
-          "latency": 4,
-          "loss": 0
-        },
-        {
-          "time": "08:31:32",
-          "latency": 9,
-          "loss": 0
-        },
-        {
-          "time": "09:10:48",
-          "latency": 10,
-          "loss": 0
-        },
-        {
-          "time": "09:10:58",
-          "latency": 2,
-          "loss": 0
-        },
-        {
-          "time": "09:11:08",
-          "latency": 1,
-          "loss": 0
-        },
-        {
-          "time": "09:11:12",
-          "latency": 4,
-          "loss": 0
-        },
-        {
-          "time": "09:11:15",
-          "latency": 3,
-          "loss": 0
-        },
-        {
-          "time": "09:12:03",
-          "latency": 3,
-          "loss": 0
-        },
-        {
-          "time": "09:12:10",
-          "latency": 17,
-          "loss": 0
-        },
         {
           "time": "09:12:14",
           "latency": 9,
@@ -4799,6 +4744,61 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
@@ -4817,7 +4817,7 @@
     "rackPosition": "Auto",
     "status": "offline",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "always_active_24_7",
     "sleepScheduleEnabled": false,
@@ -4830,61 +4830,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:27",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:30",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:32",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "08:31:34",
-          "latency": 0,
-          "loss": 100
-        },
-        {
-          "time": "09:10:47",
-          "latency": 5,
-          "loss": 0
-        },
-        {
-          "time": "09:10:57",
-          "latency": 5,
-          "loss": 0
-        },
-        {
-          "time": "09:11:07",
-          "latency": 7,
-          "loss": 0
-        },
-        {
-          "time": "09:11:11",
-          "latency": 8,
-          "loss": 0
-        },
-        {
-          "time": "09:11:14",
-          "latency": 12,
-          "loss": 0
-        },
-        {
-          "time": "09:12:02",
-          "latency": 2,
-          "loss": 0
-        },
-        {
-          "time": "09:12:09",
-          "latency": 6,
-          "loss": 0
-        },
         {
           "time": "09:12:13",
           "latency": 4,
@@ -4954,6 +4899,61 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
@@ -4972,7 +4972,7 @@
     "rackPosition": "Auto",
     "status": "modo_descanso",
     "uptimeDays": 1,
-    "lastPolled": "7:46:35 PM",
+    "lastPolled": "1:26:35 AM",
     "snmpVersion": "v2c",
     "availabilityProfile": "scheduled_sleep",
     "sleepScheduleEnabled": true,
@@ -4985,61 +4985,6 @@
       "packetLossPercent": 100,
       "jitterMs": 0,
       "history": [
-        {
-          "time": "08:31:26",
-          "latency": 2,
-          "loss": 0
-        },
-        {
-          "time": "08:31:29",
-          "latency": 12,
-          "loss": 0
-        },
-        {
-          "time": "08:31:31",
-          "latency": 5,
-          "loss": 0
-        },
-        {
-          "time": "08:31:33",
-          "latency": 2,
-          "loss": 0
-        },
-        {
-          "time": "09:10:48",
-          "latency": 2,
-          "loss": 0
-        },
-        {
-          "time": "09:10:58",
-          "latency": 8,
-          "loss": 0
-        },
-        {
-          "time": "09:11:08",
-          "latency": 3,
-          "loss": 0
-        },
-        {
-          "time": "09:11:12",
-          "latency": 1,
-          "loss": 0
-        },
-        {
-          "time": "09:11:15",
-          "latency": 14,
-          "loss": 0
-        },
-        {
-          "time": "09:12:03",
-          "latency": 1,
-          "loss": 0
-        },
-        {
-          "time": "09:12:10",
-          "latency": 2,
-          "loss": 0
-        },
         {
           "time": "09:12:14",
           "latency": 3,
@@ -5109,9 +5054,64 @@
           "time": "7:46:35 PM",
           "latency": 0,
           "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
         }
       ]
     },
-    "sleepStatusNote": "Modo Descanso (Fin de Semana - Sábado)"
+    "sleepStatusNote": "Modo Descanso (Fin de Semana - Domingo)"
   }
 ]

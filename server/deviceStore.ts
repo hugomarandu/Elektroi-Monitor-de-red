@@ -236,98 +236,111 @@ export class DeviceStore {
     const added: NetworkDevice[] = [];
     const skipped: string[] = [];
     const existingIps = new Set(this.devices.map(d => d.ipAddress.toLowerCase().trim()));
+    const nowStr = new Date().toLocaleTimeString();
+    const baseTs = Date.now();
 
-    // Process in batches of up to 8 targets concurrently for quick response
-    for (let i = 0; i < devicesInput.length; i += 8) {
-      const batch = devicesInput.slice(i, i + 8);
-      const batchResults = await Promise.all(
-        batch.map(async (item) => {
-          const ip = item.ipAddress?.trim();
-          if (!ip) return null;
-          if (existingIps.has(ip.toLowerCase())) {
-            skipped.push(ip);
-            return null;
-          }
-          existingIps.add(ip.toLowerCase());
+    for (let idx = 0; idx < devicesInput.length; idx++) {
+      const item = devicesInput[idx];
+      const ip = item.ipAddress?.trim();
+      if (!ip) continue;
+      if (existingIps.has(ip.toLowerCase())) {
+        skipped.push(ip);
+        continue;
+      }
+      existingIps.add(ip.toLowerCase());
 
-          const ping = await pingHost(ip, 1, 1).catch(() => ({
-            online: false,
-            latencyMs: 0,
-            minLatencyMs: 0,
-            maxLatencyMs: 0,
-            packetLossPercent: 100,
-            jitterMs: 0
-          }));
-
-          const isOnline = ping.online;
-          const latency = ping.latencyMs;
-          const packetLoss = ping.packetLossPercent;
-          const minLat = ping.minLatencyMs;
-          const maxLat = ping.maxLatencyMs;
-          const jitter = ping.jitterMs;
-
-          const id = item.id || `dev-${Date.now()}-${Math.floor(Math.random() * 10000)}`;
-          const cleanName = item.name || `Equipo ${ip}`;
-          const profile: AvailabilityProfile = item.availabilityProfile || (
-            (item.type === 'server_pc' && (cleanName.startsWith('PC-') || !cleanName.includes('SERVER'))) ||
-            item.type === 'printer' ||
-            item.type === 'ip_phone'
-              ? 'scheduled_sleep'
-              : 'always_active_24_7'
-          );
-
-          const newDevice: NetworkDevice = {
-            id,
-            name: cleanName,
-            hostname: item.hostname || `host-${ip.replace(/\./g, '-')}`,
-            ipAddress: ip,
-            macAddress: item.macAddress || `00:1A:${Math.floor(Math.random() * 89 + 10)}:${Math.floor(Math.random() * 89 + 10)}:${Math.floor(Math.random() * 89 + 10)}:${Math.floor(Math.random() * 89 + 10)}`,
-            type: item.type || 'server_pc',
-            vendor: item.vendor || 'Dispositivo de Red',
-            model: item.model || 'Genérico',
-            location: item.location || 'Red Local',
-            rackPosition: item.rackPosition || 'Rack 1',
-            status: isOnline ? (latency > 100 ? 'warning' : 'online') : 'offline',
-            uptimeDays: isOnline ? Math.round((Math.random() * 30 + 1) * 10) / 10 : 0,
-            lastPolled: new Date().toLocaleTimeString(),
-            snmpVersion: item.snmpVersion || 'v2c',
-            availabilityProfile: profile,
-            sleepScheduleEnabled: profile === 'scheduled_sleep',
-            sleepScheduleTag: profile === 'scheduled_sleep'
-              ? 'Perfil 1: Modo Descanso'
-              : profile === 'always_active_24_7'
-              ? 'Perfil 2: Siempre Activo 24/7'
-              : 'Perfil 3: Apagado Variable',
-            isMaintenance: false,
-            ping: {
-              currentLatencyMs: latency,
-              minLatencyMs: minLat,
-              maxLatencyMs: maxLat,
-              packetLossPercent: packetLoss,
-              jitterMs: jitter,
-              history: [{ time: new Date().toLocaleTimeString(), latency, loss: packetLoss }]
-            },
-            ...item
-          };
-          return newDevice;
-        })
+      const id = item.id || `dev-${baseTs}-${idx}-${Math.random().toString(36).slice(2, 7)}`;
+      const cleanName = item.name || `Equipo ${ip}`;
+      const profile: AvailabilityProfile = item.availabilityProfile || (
+        (item.type === 'server_pc' && (cleanName.startsWith('PC-') || !cleanName.includes('SERVER'))) ||
+        item.type === 'printer' ||
+        item.type === 'ip_phone'
+          ? 'scheduled_sleep'
+          : 'always_active_24_7'
       );
 
-      for (const dev of batchResults) {
-        if (dev) {
-          this.devices.push(dev);
-          added.push(dev);
-        }
-      }
+      const newDevice: NetworkDevice = {
+        id,
+        name: cleanName,
+        hostname: item.hostname || `host-${ip.replace(/[^a-zA-Z0-9]/g, '-')}`,
+        ipAddress: ip,
+        macAddress: item.macAddress || `00:1A:${Math.floor(Math.random() * 89 + 10)}:${Math.floor(Math.random() * 89 + 10)}:${Math.floor(Math.random() * 89 + 10)}:${Math.floor(Math.random() * 89 + 10)}`,
+        type: item.type || 'server_pc',
+        vendor: item.vendor || 'Dispositivo de Red',
+        model: item.model || 'Genérico',
+        location: item.location || 'Red Local',
+        rackPosition: item.rackPosition || 'Rack 1',
+        status: 'esperando_encendido',
+        uptimeDays: 0,
+        lastPolled: nowStr,
+        snmpVersion: item.snmpVersion || 'v2c',
+        availabilityProfile: profile,
+        sleepScheduleEnabled: profile === 'scheduled_sleep',
+        sleepScheduleTag: profile === 'scheduled_sleep'
+          ? 'Perfil 1: Modo Descanso'
+          : profile === 'always_active_24_7'
+          ? 'Perfil 2: Siempre Activo 24/7'
+          : 'Perfil 3: Apagado Variable',
+        isMaintenance: false,
+        ping: {
+          currentLatencyMs: 0,
+          minLatencyMs: 0,
+          maxLatencyMs: 0,
+          packetLossPercent: 0,
+          jitterMs: 0,
+          history: [{ time: nowStr, latency: 0, loss: 0 }]
+        },
+        ...item
+      };
+
+      this.devices.push(newDevice);
+      added.push(newDevice);
     }
 
+    // Persist immediately to disk so devices are never lost on poll, refresh, or restart
     if (added.length > 0) {
       this.saveDevices();
+
+      // For small batches (<= 16), perform quick synchronous initial probe; for larger batches, probe in background
+      if (added.length <= 16) {
+        await Promise.all(
+          added.map(async (dev) => {
+            const ping = await pingHost(dev.ipAddress, 1, 1).catch(() => ({
+              online: false,
+              latencyMs: 0,
+              minLatencyMs: 0,
+              maxLatencyMs: 0,
+              packetLossPercent: 100,
+              jitterMs: 0
+            }));
+            const probeTime = new Date().toLocaleTimeString();
+            dev.status = ping.online ? (ping.latencyMs > 100 ? 'warning' : 'online') : 'offline';
+            dev.uptimeDays = ping.online ? 1 : 0;
+            dev.lastPolled = probeTime;
+            dev.ping = {
+              currentLatencyMs: ping.online ? ping.latencyMs : 0,
+              minLatencyMs: ping.minLatencyMs,
+              maxLatencyMs: ping.maxLatencyMs,
+              packetLossPercent: ping.packetLossPercent,
+              jitterMs: ping.jitterMs,
+              history: [{ time: probeTime, latency: ping.online ? ping.latencyMs : 0, loss: ping.packetLossPercent }]
+            };
+          })
+        );
+        this.saveDevices();
+      } else {
+        setImmediate(() => {
+          if (!this.isCurrentlyPolling) {
+            this.pollAll().catch(err => console.error('Background initial bulk poll error:', err));
+          }
+        });
+      }
+
       this.addLog(
         'bulk_import',
         'device_added',
         'info',
-        `Importación masiva completada: ${added.length} nuevos dispositivos dados de alta.${skipped.length > 0 ? ` (${skipped.length} omitidos por ya existir)` : ''}`
+        `Importación masiva completada: ${added.length} nuevos dispositivos guardados en disco.${skipped.length > 0 ? ` (${skipped.length} omitidos por ya existir)` : ''}`
       );
     }
 
@@ -385,9 +398,14 @@ export class DeviceStore {
     this.isCurrentlyPolling = true;
 
     try {
-      const pollPromises = this.devices.map(async (dev) => {
+      const snapshot = [...this.devices];
+      const pingCount = snapshot.length > 40 ? 1 : 2;
+      const pingTimeoutSec = snapshot.length > 40 ? 1 : 2;
+      const CONCURRENCY = 30;
+
+      const pollSingleDevice = async (dev: NetworkDevice) => {
         try {
-          const ping = await pingHost(dev.ipAddress, 2, 2);
+          const ping = await pingHost(dev.ipAddress, pingCount, pingTimeoutSec);
           const nowStr = new Date().toLocaleTimeString();
 
           // Evaluate real ping results directly from ICMP probe
@@ -517,9 +535,12 @@ export class DeviceStore {
         } catch (err) {
           console.error(`Error polling device ${dev.name} (${dev.ipAddress}):`, err);
         }
-      });
+      };
 
-      await Promise.all(pollPromises);
+      for (let i = 0; i < snapshot.length; i += CONCURRENCY) {
+        const chunk = snapshot.slice(i, i + CONCURRENCY);
+        await Promise.all(chunk.map(pollSingleDevice));
+      }
       this.saveDevices();
     } finally {
       this.isCurrentlyPolling = false;

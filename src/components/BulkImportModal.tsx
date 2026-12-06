@@ -330,6 +330,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({ isOpen, onClos
   } | null>(null);
 
   const [isImporting, setIsImporting] = useState<boolean>(false);
+  const [importError, setImportError] = useState<string | null>(null);
   const [importResult, setImportResult] = useState<{
     success: boolean;
     count: number;
@@ -507,6 +508,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({ isOpen, onClos
         skippedRows: 0
       } : null);
     }
+    setImportError(null);
     setImportResult(null);
   };
 
@@ -514,6 +516,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({ isOpen, onClos
   const handleLoadExample = (type: 'lan' | 'wan' | 'mixed' | 'cnmaestro') => {
     setCsvExtractionInfo(null);
     setDetectedHostedGroup(undefined);
+    setImportError(null);
     if (type === 'lan') {
       setRawText(
 `# Lote de Switches y Servidores de Distribución LAN
@@ -599,6 +602,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({ isOpen, onClos
     if (validEntriesToImport.length === 0) return;
 
     setIsImporting(true);
+    setImportError(null);
     try {
       const payload = validEntriesToImport.map(entry => ({
         ipAddress: entry.ipAddress,
@@ -622,14 +626,20 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({ isOpen, onClos
         defaultSnmpVersion
       });
 
+      if (!res.success) {
+        setImportError(res.error || 'Error al guardar los dispositivos en el servidor.');
+        return;
+      }
+
       setImportResult({
         success: res.success,
         count: res.count,
         skipped: res.skipped || [],
         devices: res.devices || []
       });
-    } catch (err) {
+    } catch (err: any) {
       console.error('Bulk import error:', err);
+      setImportError(err?.message || 'Error inesperado al importar el lote.');
     } finally {
       setIsImporting(false);
     }
@@ -639,6 +649,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({ isOpen, onClos
     setRawText('');
     setCsvExtractionInfo(null);
     setDetectedHostedGroup(undefined);
+    setImportError(null);
     setImportResult(null);
   };
 
@@ -1055,6 +1066,14 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({ isOpen, onClos
                 </div>
               </div>
             )}
+          </div>
+        )}
+
+        {/* Import Error Banner */}
+        {!importResult && importError && (
+          <div className="p-2.5 bg-[#FDE8E8] border border-[#9B1C1C]/40 rounded-xs text-xs text-[#9B1C1C] flex items-center space-x-2 shrink-0">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span className="font-serif">{importError}</span>
           </div>
         )}
 

@@ -99,7 +99,7 @@ interface NetworkContextType {
     defaultRack?: string;
     defaultSnmpVersion?: 'v2c' | 'v3';
     namePrefix?: string;
-  }) => Promise<{ success: boolean; count: number; devices: NetworkDevice[]; skipped?: string[] }>;
+  }) => Promise<{ success: boolean; count: number; devices: NetworkDevice[]; skipped?: string[]; error?: string }>;
   deleteRealDevice: (id: string) => Promise<boolean>;
   testRealPing: (host: string, count?: number) => Promise<RealPingResult>;
   testRealPorts: (host: string, ports?: number[]) => Promise<RealPortResult[]>;
@@ -542,6 +542,7 @@ export const NetworkProvider: React.FC<{ children: React.ReactNode }> = ({ child
       if (!n) return true;
       if (p.status !== n.status) return true;
       if (p.name !== n.name || p.ipAddress !== n.ipAddress) return true;
+      if (p.macAddress !== n.macAddress || p.hostedIn !== n.hostedIn) return true;
       if (p.availabilityProfile !== n.availabilityProfile) return true;
       if (p.isMaintenance !== n.isMaintenance) return true;
       if (p.sleepScheduleEnabled !== n.sleepScheduleEnabled) return true;
@@ -707,7 +708,7 @@ export const NetworkProvider: React.FC<{ children: React.ReactNode }> = ({ child
     defaultRack?: string;
     defaultSnmpVersion?: 'v2c' | 'v3';
     namePrefix?: string;
-  }): Promise<{ success: boolean; count: number; devices: NetworkDevice[]; skipped?: string[] }> => {
+  }): Promise<{ success: boolean; count: number; devices: NetworkDevice[]; skipped?: string[]; error?: string }> => {
     try {
       const res = await fetch('/api/network/devices/bulk', {
         method: 'POST',
@@ -715,7 +716,10 @@ export const NetworkProvider: React.FC<{ children: React.ReactNode }> = ({ child
         body: JSON.stringify(params)
       });
       if (res.ok) {
-        const data = await res.json();
+        const data = await safeJsonParse(res);
+        if (!data) {
+          throw new Error('Respuesta inválida del servidor al guardar el lote.');
+        }
         if (data.devices && data.devices.length > 0) {
           const newIds = new Set(data.devices.map((d: NetworkDevice) => d.id));
           setDevices(prev => [...prev.filter(d => !newIds.has(d.id)), ...data.devices]);
@@ -723,74 +727,21 @@ export const NetworkProvider: React.FC<{ children: React.ReactNode }> = ({ child
             'Lote IPs',
             'device_added',
             'info',
-            `Importación masiva completada: ${data.devices.length} equipos agregados al sistema.${data.skipped?.length ? ` (${data.skipped.length} omitidos)` : ''}`
+            `Importación masiva completada: ${data.devices.length} equipos guardados en el sistema.${data.skipped?.length ? ` (${data.skipped.length} omitidos)` : ''}`
           );
         }
         return { success: true, count: data.count || 0, devices: data.devices || [], skipped: data.skipped || [] };
       } else {
-        const err = await res.json();
-        throw new Error(err.error || 'Error en importación masiva');
+        const errData = await safeJsonParse(res).catch(() => null);
+        throw new Error(errData?.error || `Error HTTP ${res.status} al guardar el lote en el servidor.`);
       }
     } catch (err: any) {
       console.error('Failed to bulk add devices via API:', err);
-      // Fallback local parsing
-      const fallbackEntries: Array<Partial<NetworkDevice> & { ipAddress: string }> =
-        params.devices && params.devices.length > 0
-          ? params.devices
-          : (params.ipList || '')
-              .split(/[\r\n,;]+/)
-              .map(s => s.trim())
-              .filter(Boolean)
-              .map(ip => ({ ipAddress: ip }));
-
-      const newDevs: NetworkDevice[] = [];
-      const existingIps = new Set(devices.map(d => d.ipAddress.toLowerCase()));
-      const skipped: string[] = [];
-
-      for (const entry of fallbackEntries) {
-        const ip = entry.ipAddress.trim();
-        if (!ip) continue;
-        if (existingIps.has(ip.toLowerCase())) {
-          skipped.push(ip);
-          continue;
-        }
-        existingIps.add(ip.toLowerCase());
-        const newDev: NetworkDevice = {
-          id: `dev-${Date.now()}-${Math.floor(Math.random() * 10000)}`,
-          name: entry.name || (params.namePrefix ? `${params.namePrefix} ${ip}` : `Equipo ${ip}`),
-          hostname: entry.hostname || `host-${ip.replace(/[^a-zA-Z0-9]/g, '-')}`,
-          ipAddress: ip,
-          macAddress: entry.macAddress || `00:1A:${Math.floor(Math.random() * 89 + 10)}:${Math.floor(Math.random() * 89 + 10)}:${Math.floor(Math.random() * 89 + 10)}:${Math.floor(Math.random() * 89 + 10)}`,
-          type: entry.type || params.defaultType || 'server_pc',
-          vendor: entry.vendor || params.defaultVendor || 'Genérico',
-          model: entry.model || 'Dispositivo en Red',
-          location: entry.location || params.defaultLocation || 'Red Local',
-          rackPosition: entry.rackPosition || params.defaultRack || 'Rack 1',
-          ...(entry.hostedIn ? { hostedIn: entry.hostedIn } : {}),
-          status: 'online',
-          uptimeDays: 1,
-          lastPolled: new Date().toLocaleTimeString(),
-          snmpVersion: entry.snmpVersion || params.defaultSnmpVersion || 'v2c',
-          ping: {
-            currentLatencyMs: 1.4,
-            minLatencyMs: 0.9,
-            maxLatencyMs: 2.5,
-            packetLossPercent: 0,
-            jitterMs: 0.2,
-            history: [{ time: new Date().toLocaleTimeString(), latency: 1.4, loss: 0 }]
-          }
-        };
-        newDevs.push(newDev);
-      }
-
-      if (newDevs.length > 0) {
-        setDevices(prev => [...prev, ...newDevs]);
-        addLog('Lote IPs', 'device_added', 'info', `Importación local: ${newDevs.length} equipos agregados.`);
-      }
-
-      return { success: true, count: newDevs.length, devices: newDevs, skipped };
+      const message = err?.message || 'No se pudo guardar el lote de dispositivos en el servidor.';
+      addLog('Lote IPs', 'user_action', 'critical', `Error al importar lote: ${message}`);
+      return { success: false, count: 0, devices: [], skipped: [], error: message };
     }
-  }, [devices, addLog]);
+  }, [addLog]);
 
   const deleteRealDevice = useCallback(async (id: string): Promise<boolean> => {
     try {
