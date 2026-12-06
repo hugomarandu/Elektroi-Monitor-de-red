@@ -131,7 +131,7 @@ export const ServicesMonitor: React.FC = () => {
           <select
             value={filterProtocol}
             onChange={(e) => setFilterProtocol(e.target.value)}
-            className="bg-[#FFFFFF] border border-[#141414] rounded-sm px-3 py-1.5 text-[#141414] font-serif focus:outline-none"
+            className="w-full sm:w-auto bg-[#FFFFFF] border border-[#141414] rounded-sm px-3 py-1.5 text-[#141414] font-serif focus:outline-none"
           >
             <option value="all">Todos los Protocolos</option>
             <option value="HTTP">HTTP</option>
@@ -150,9 +150,9 @@ export const ServicesMonitor: React.FC = () => {
             className="bg-[#FFFFFF] border border-[#141414] rounded-sm p-3.5 shadow-none flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-start justify-between">
-                <div className="flex items-center space-x-3">
-                  <div className="p-2 bg-[#EAE9E5] border border-[#141414] rounded-sm text-[#141414]">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="flex items-center space-x-3 min-w-0">
+                  <div className="p-2 bg-[#EAE9E5] border border-[#141414] rounded-sm text-[#141414] shrink-0">
                     {srv.protocol.includes('HTTP') ? (
                       <Globe className="w-4 h-4" />
                     ) : srv.port === 5432 || srv.port === 6379 ? (
@@ -161,9 +161,9 @@ export const ServicesMonitor: React.FC = () => {
                       <ShieldCheck className="w-4 h-4" />
                     )}
                   </div>
-                  <div>
-                    <h4 className="text-sm font-serif font-bold text-[#141414]">{srv.name}</h4>
-                    <p className="text-xs text-[#555555] font-mono">
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-serif font-bold text-[#141414] truncate">{srv.name}</h4>
+                    <p className="text-xs text-[#555555] font-mono break-words">
                       Puerto <strong className="text-[#141414]">{srv.port}/{srv.protocol}</strong> • Host: <strong className="text-[#141414]">{srv.hostName}</strong>
                     </p>
                   </div>
@@ -187,8 +187,8 @@ export const ServicesMonitor: React.FC = () => {
               )}
             </div>
 
-            <div className="mt-3 pt-2.5 border-t border-[#141414]/15 flex items-center justify-between text-xs">
-              <div className="flex items-center space-x-3 font-mono text-[#555555]">
+            <div className="mt-3 pt-2.5 border-t border-[#141414]/15 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[#555555]">
                 <span>Latencia: <strong className="text-[#141414]">{srv.latencyMs}ms</strong></span>
                 <span>Uptime: <strong className="text-[#0A5C28]">{srv.uptimePercent}%</strong></span>
               </div>

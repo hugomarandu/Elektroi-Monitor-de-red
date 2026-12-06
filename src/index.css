@@ -938,6 +938,11 @@
   box-shadow: 0 4px 16px rgba(36, 48, 62, 0.08) !important;
 }
 
-
-
-
+/* Hide horizontal scrollbars while preserving touch/wheel scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

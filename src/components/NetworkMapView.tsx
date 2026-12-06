@@ -114,6 +114,7 @@ export const NetworkMapView: React.FC = () => {
   const [showBandwidthBadges, setShowBandwidthBadges] = useState<boolean>(true);
   const [showAdjacencyTable, setShowAdjacencyTable] = useState<boolean>(false);
   const [isPinModeActive, setIsPinModeActive] = useState<boolean>(false);
+  const [exportMenuOpen, setExportMenuOpen] = useState<boolean>(false);
 
   // Selection state
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
@@ -157,7 +158,7 @@ export const NetworkMapView: React.FC = () => {
         if (width > 0 && height > 0) {
           setDimensions({
             width: Math.floor(width),
-            height: Math.max(600, Math.floor(height))
+            height: Math.max(380, Math.floor(height))
           });
         }
       }
@@ -648,6 +649,13 @@ export const NetworkMapView: React.FC = () => {
     svg.call(zoom);
     zoomBehaviorRef.current = zoom;
 
+    if (dimensions.width < 920) {
+      const fitScale = Math.max(0.4, Math.min(0.95, (dimensions.width - 16) / 960));
+      svg.call(zoom.transform, d3.zoomIdentity.translate(8, 8).scale(fitScale));
+    } else {
+      svg.call(zoom.transform, d3.zoomIdentity);
+    }
+
     // Attach Drag & Drop to Nodes
     const drag = d3
       .drag<SVGGElement, MapNode>()
@@ -891,7 +899,7 @@ export const NetworkMapView: React.FC = () => {
               <GitFork className="w-5 h-5 text-[#38BDF8]" />
             </div>
             <div>
-              <div className="flex items-center space-x-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-base sm:text-lg font-serif font-bold text-[#141414] tracking-tight">
                   Mapa de Red & Topología Física
                 </h2>
@@ -935,7 +943,7 @@ export const NetworkMapView: React.FC = () => {
 
             <div className="relative group/export">
               <button
-                onClick={() => handleExportMap('png')}
+                onClick={() => setExportMenuOpen(prev => !prev)}
                 className="px-3 py-1.5 bg-[#141414] hover:bg-[#2b2b2b] text-[#FFFFFF] border border-[#141414] rounded-sm text-xs font-serif font-bold flex items-center space-x-1.5 transition-all cursor-pointer shadow-xs"
                 title="Descargar diagrama de topología"
               >
@@ -943,16 +951,22 @@ export const NetworkMapView: React.FC = () => {
                 <span>Exportar Mapa</span>
                 <ChevronDown className="w-3 h-3 text-[#CCCCCC]" />
               </button>
-              <div className="absolute right-0 top-full mt-1 w-44 bg-[#FFFFFF] border border-[#141414] rounded-sm shadow-xl hidden group-hover/export:block z-40 py-1 text-xs font-mono">
+              <div className={`absolute right-0 top-full mt-1 w-44 bg-[#FFFFFF] border border-[#141414] rounded-sm shadow-xl z-40 py-1 text-xs font-mono ${exportMenuOpen ? 'block' : 'hidden group-hover/export:block'}`}>
                 <button
-                  onClick={() => handleExportMap('png')}
+                  onClick={() => {
+                    handleExportMap('png');
+                    setExportMenuOpen(false);
+                  }}
                   className="w-full text-left px-3 py-1.5 hover:bg-[#F6F5F2] text-[#141414] flex items-center justify-between"
                 >
                   <span>Imagen PNG (.png)</span>
                   <span className="text-[10px] text-[#555555]">2x HD</span>
                 </button>
                 <button
-                  onClick={() => handleExportMap('svg')}
+                  onClick={() => {
+                    handleExportMap('svg');
+                    setExportMenuOpen(false);
+                  }}
                   className="w-full text-left px-3 py-1.5 hover:bg-[#F6F5F2] text-[#141414] flex items-center justify-between border-t border-[#141414]/10"
                 >
                   <span>Vectorial SVG (.svg)</span>
@@ -1129,7 +1143,7 @@ export const NetworkMapView: React.FC = () => {
             ))}
           </div>
 
-          <div className="flex items-center space-x-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-[#555555] font-serif font-bold text-xs mr-1">Estado:</span>
             {[
               { id: 'all', label: 'Todos' },
@@ -1160,8 +1174,7 @@ export const NetworkMapView: React.FC = () => {
         {/* Interactive SVG Canvas Area */}
         <div
           ref={containerRef}
-          className={`lg:col-span-8 xl:col-span-9 bg-[#FFFFFF] border border-[#141414] rounded-sm relative overflow-hidden flex flex-col shadow-none select-none`}
-          style={{ height: '700px' }}
+          className="lg:col-span-8 xl:col-span-9 min-w-0 h-[440px] sm:h-[540px] lg:h-[660px] xl:h-[720px] bg-[#FFFFFF] border border-[#141414] rounded-sm relative overflow-hidden flex flex-col shadow-none select-none"
         >
           {/* Floating Canvas Camera Controls */}
           <div className="absolute top-3 left-3 z-20 flex items-center space-x-1 bg-[#FFFFFF]/95 backdrop-blur-xs p-1 rounded-sm border border-[#141414] shadow-xs">
@@ -1677,7 +1690,7 @@ export const NetworkMapView: React.FC = () => {
         {/* ========================================================================= */}
         {/* 3. TOPOLOGY SIDE INSPECTOR PANEL (RIGHT DRAWER) */}
         {/* ========================================================================= */}
-        <div className="lg:col-span-4 xl:col-span-3 space-y-3">
+        <div className="lg:col-span-4 xl:col-span-3 min-w-0 space-y-3">
           {/* A. If a NODE is selected */}
           {selectedNode ? (
             <div className="bg-[#FFFFFF] border border-[#141414] rounded-sm p-4 shadow-none">

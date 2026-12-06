@@ -121,6 +121,7 @@ export interface NetworkDevice {
   model: string;
   location: string;
   rackPosition?: string;
+  hostedIn?: string;
   snmpVersion: 'v2c' | 'v3';
   status: DeviceStatus;
   uptimeDays: number;

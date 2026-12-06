@@ -734,15 +734,22 @@ export const NetworkProvider: React.FC<{ children: React.ReactNode }> = ({ child
     } catch (err: any) {
       console.error('Failed to bulk add devices via API:', err);
       // Fallback local parsing
-      const rawIps = params.ipList
-        ? params.ipList.split(/[\r\n,;]+/).map(s => s.trim()).filter(Boolean)
-        : (params.devices || []).map(d => d.ipAddress);
+      const fallbackEntries: Array<Partial<NetworkDevice> & { ipAddress: string }> =
+        params.devices && params.devices.length > 0
+          ? params.devices
+          : (params.ipList || '')
+              .split(/[\r\n,;]+/)
+              .map(s => s.trim())
+              .filter(Boolean)
+              .map(ip => ({ ipAddress: ip }));
 
       const newDevs: NetworkDevice[] = [];
       const existingIps = new Set(devices.map(d => d.ipAddress.toLowerCase()));
       const skipped: string[] = [];
 
-      for (const ip of rawIps) {
+      for (const entry of fallbackEntries) {
+        const ip = entry.ipAddress.trim();
+        if (!ip) continue;
         if (existingIps.has(ip.toLowerCase())) {
           skipped.push(ip);
           continue;
@@ -750,19 +757,20 @@ export const NetworkProvider: React.FC<{ children: React.ReactNode }> = ({ child
         existingIps.add(ip.toLowerCase());
         const newDev: NetworkDevice = {
           id: `dev-${Date.now()}-${Math.floor(Math.random() * 10000)}`,
-          name: params.namePrefix ? `${params.namePrefix} ${ip}` : `Equipo ${ip}`,
-          hostname: `host-${ip.replace(/[^a-zA-Z0-9]/g, '-')}`,
+          name: entry.name || (params.namePrefix ? `${params.namePrefix} ${ip}` : `Equipo ${ip}`),
+          hostname: entry.hostname || `host-${ip.replace(/[^a-zA-Z0-9]/g, '-')}`,
           ipAddress: ip,
-          macAddress: `00:1A:${Math.floor(Math.random() * 89 + 10)}:${Math.floor(Math.random() * 89 + 10)}:${Math.floor(Math.random() * 89 + 10)}:${Math.floor(Math.random() * 89 + 10)}`,
-          type: params.defaultType || 'server_pc',
-          vendor: params.defaultVendor || 'Genérico',
-          model: 'Dispositivo en Red',
-          location: params.defaultLocation || 'Red Local',
-          rackPosition: params.defaultRack || 'Rack 1',
+          macAddress: entry.macAddress || `00:1A:${Math.floor(Math.random() * 89 + 10)}:${Math.floor(Math.random() * 89 + 10)}:${Math.floor(Math.random() * 89 + 10)}:${Math.floor(Math.random() * 89 + 10)}`,
+          type: entry.type || params.defaultType || 'server_pc',
+          vendor: entry.vendor || params.defaultVendor || 'Genérico',
+          model: entry.model || 'Dispositivo en Red',
+          location: entry.location || params.defaultLocation || 'Red Local',
+          rackPosition: entry.rackPosition || params.defaultRack || 'Rack 1',
+          ...(entry.hostedIn ? { hostedIn: entry.hostedIn } : {}),
           status: 'online',
           uptimeDays: 1,
           lastPolled: new Date().toLocaleTimeString(),
-          snmpVersion: params.defaultSnmpVersion || 'v2c',
+          snmpVersion: entry.snmpVersion || params.defaultSnmpVersion || 'v2c',
           ping: {
             currentLatencyMs: 1.4,
             minLatencyMs: 0.9,

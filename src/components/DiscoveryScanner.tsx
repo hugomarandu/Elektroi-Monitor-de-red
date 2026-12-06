@@ -210,7 +210,7 @@ export const DiscoveryScanner: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center space-x-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={handleValidateForm}
               className="px-3 py-1.5 bg-[#FFFFFF] hover:bg-[#EAE9E5] text-[#141414] border border-[#141414] rounded-sm text-xs font-serif flex items-center space-x-1.5 transition-colors"
@@ -476,7 +476,7 @@ export const DiscoveryScanner: React.FC = () => {
         {/* PANEL AUDITOR DE CONFORMIDAD SINTÁCTICA PRE-CONEXIÓN */}
         {/* ========================================================== */}
         <div className="bg-[#F6F5F2] border border-[#141414]/25 rounded-sm p-3 space-y-2.5">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-serif font-bold text-[#141414] flex items-center space-x-1.5">
               <ShieldCheck className="w-4 h-4 text-[#141414]" />
               <span>Reporte de Conformidad Sintáctica (Pre-Conexión de Red)</span>
@@ -582,7 +582,7 @@ export const DiscoveryScanner: React.FC = () => {
 
       {/* Discovered Results Table */}
       <div className="bg-[#FFFFFF] border border-[#141414] rounded-sm overflow-hidden">
-        <div className="p-3 border-b border-[#141414] flex items-center justify-between">
+        <div className="p-3 border-b border-[#141414] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h4 className="text-sm font-serif font-bold text-[#141414]">
               Equipos Encontrados en la Red ({discoveredList.length})
@@ -591,13 +591,13 @@ export const DiscoveryScanner: React.FC = () => {
               Respuestas activas a sondeo ICMP y sockets de red confirmadas tras validación
             </p>
           </div>
-          <span className="text-xs font-mono text-[#555555]">
+          <span className="text-xs font-mono text-[#555555] break-all sm:break-normal">
             Subred: <strong className="text-[#141414]">{cidrRange}</strong> • SNMP: <strong className="text-[#141414]">{snmpCommunity}</strong>
           </span>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border-collapse">
+          <table className="w-full min-w-[680px] text-left text-xs border-collapse">
             <thead>
               <tr className="border-b border-[#141414] bg-[#EAE9E5] font-serif text-[#141414]">
                 <th className="p-2.5">Dispositivo</th>

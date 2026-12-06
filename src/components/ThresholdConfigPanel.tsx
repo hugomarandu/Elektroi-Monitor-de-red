@@ -237,8 +237,8 @@ export const ThresholdConfigPanel: React.FC<ThresholdConfigPanelProps> = ({ onOp
           </div>
 
           {/* Quick Preset Buttons */}
-          <div className="flex items-center justify-between pt-1">
-            <div className="flex items-center space-x-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-[11px] text-[#141414]/60 font-serif">Ajustes rápidos:</span>
               {[50, 80, 100, 150].map(val => (
                 <button
@@ -320,8 +320,8 @@ export const ThresholdConfigPanel: React.FC<ThresholdConfigPanelProps> = ({ onOp
           </div>
 
           {/* Presets */}
-          <div className="flex items-center justify-between pt-1">
-            <div className="flex items-center space-x-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-[11px] text-[#141414]/60 font-serif">Ajustes rápidos:</span>
               {[70, 75, 80, 85, 90].map(val => (
                 <button
@@ -445,14 +445,14 @@ export const ThresholdConfigPanel: React.FC<ThresholdConfigPanelProps> = ({ onOp
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Search */}
-            <div className="relative">
+            <div className="relative w-full sm:w-48">
               <Search className="w-3.5 h-3.5 absolute left-2.5 top-2 text-[#141414]/50" />
               <input
                 type="text"
                 placeholder="Buscar regla o métrica..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-8 pr-3 py-1 bg-[#EAE9E5] text-xs font-serif border border-[#141414]/30 rounded-sm focus:border-[#141414] outline-none"
+                className="w-full pl-8 pr-3 py-1 bg-[#EAE9E5] text-xs font-serif border border-[#141414]/30 rounded-sm focus:border-[#141414] outline-none"
               />
             </div>
 
@@ -747,7 +747,7 @@ export const ThresholdConfigPanel: React.FC<ThresholdConfigPanelProps> = ({ onOp
               </div>
 
               {/* Metric & Condition */}
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <div className="col-span-1 space-y-1">
                   <label className="text-xs font-serif font-bold text-[#141414]">
                     Métrica a Evaluar

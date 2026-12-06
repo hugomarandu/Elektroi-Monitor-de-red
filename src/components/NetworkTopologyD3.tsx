@@ -87,7 +87,13 @@ const NetworkTopologyD3Component: React.FC = () => {
   const [hoveredNode, setHoveredNode] = useState<TopologyNode | null>(null);
   const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number } | null>(null);
   const [canvasWidth, setCanvasWidth] = useState<number>(900);
-  const canvasHeight = isExpanded ? Math.max(640, Math.floor(window.innerHeight * 0.75)) : 500;
+  const canvasHeight = isExpanded
+    ? Math.max(460, Math.floor(window.innerHeight * 0.78))
+    : canvasWidth < 640
+    ? 380
+    : canvasWidth < 1024
+    ? 440
+    : 500;
   const dimensions = useMemo(() => ({ width: canvasWidth, height: canvasHeight }), [canvasWidth, canvasHeight]);
 
   // Theme-aware color palette
@@ -384,11 +390,12 @@ const NetworkTopologyD3Component: React.FC = () => {
 
     // Define Layout Coordinates
     if (layoutMode === 'hierarchical') {
+      const yScale = height / 500;
       const layerY: Record<number, number> = {
-        0: 62,
-        1: 160,
-        2: 274,
-        3: Math.min(height - 95, 395)
+        0: Math.round(62 * yScale),
+        1: Math.round(160 * yScale),
+        2: Math.round(274 * yScale),
+        3: Math.min(height - 90, Math.round(395 * yScale))
       };
 
       const layerGroups: Record<number, TopologyNode[]> = { 0: [], 1: [], 2: [], 3: [] };
@@ -398,37 +405,40 @@ const NetworkTopologyD3Component: React.FC = () => {
         }
       });
 
+      const padX = width < 520 ? 52 : 110;
+
       Object.entries(layerGroups).forEach(([layerKey, groupNodes]) => {
         const l = parseInt(layerKey, 10);
         const count = groupNodes.length;
 
-        if (l === 3 && count > 10) {
+        if (l === 3 && count > (width < 640 ? 4 : 10)) {
           // Distribute end devices cleanly across rows so they never collide or jitter
-          const maxCols = Math.max(6, Math.floor((width - 100) / 88));
+          const minColStep = width < 640 ? 78 : 88;
+          const maxCols = Math.max(width < 640 ? 3 : 6, Math.floor((width - padX) / minColStep));
           const rows = Math.ceil(count / maxCols);
-          const rowGap = rows > 2 ? 42 : 54;
+          const rowGap = rows > 2 ? Math.max(36, Math.round(42 * yScale)) : Math.max(44, Math.round(54 * yScale));
 
           groupNodes.forEach((node, idx) => {
             const row = Math.floor(idx / maxCols);
             const col = idx % maxCols;
             const itemsInRow = row === rows - 1 ? count - row * maxCols : maxCols;
-            const span = Math.min(width - 100, Math.max(1, itemsInRow - 1) * 95);
+            const span = Math.min(width - padX, Math.max(1, itemsInRow - 1) * (width < 640 ? 78 : 95));
             const startX = (width - span) / 2;
             const step = itemsInRow > 1 ? span / (itemsInRow - 1) : 0;
 
             node.x = itemsInRow === 1 ? width / 2 : startX + col * step;
-            node.y = (layerY[3] - 12) + row * rowGap;
+            node.y = (layerY[3] - 10) + row * rowGap;
             node.fx = node.x;
             node.fy = node.y;
             initialPosMap.set(node.id, { x: node.x, y: node.y });
           });
         } else {
-          const totalSpan = Math.min(width - 120, Math.max(1, count - 1) * 140);
+          const totalSpan = Math.min(width - padX, Math.max(1, count - 1) * (width < 640 ? 90 : 140));
           const startX = (width - totalSpan) / 2;
           const step = count > 1 ? totalSpan / (count - 1) : 0;
 
           groupNodes.forEach((node, idx) => {
-            node.y = layerY[l] || 250;
+            node.y = layerY[l] || Math.round(250 * yScale);
             node.x = count === 1 ? width / 2 : startX + idx * step;
             node.fx = node.x;
             node.fy = node.y;
@@ -513,11 +523,12 @@ const NetworkTopologyD3Component: React.FC = () => {
 
     // Render Hierarchical Layer Bands in background
     if (layoutMode === 'hierarchical') {
+      const yScale = height / 500;
       const bands = [
-        { label: 'CAPA 1: WAN & BORDE (INTERNET)', y: 35, h: 55, color: '#EAE9E5' },
-        { label: 'CAPA 2: CONMUTACIÓN CORE L3', y: 130, h: 60, color: '#F1F0EC' },
-        { label: 'CAPA 3: SEGMENTACIÓN & VLANS', y: 245, h: 65, color: '#EAE9E5' },
-        { label: 'CAPA 4: DISPOSITIVOS TERMINALES & HOSTS', y: 350, h: Math.max(135, height - 365), color: '#F6F5F2' }
+        { label: 'CAPA 1: WAN & BORDE (INTERNET)', y: Math.round(35 * yScale), h: Math.round(55 * yScale), color: '#EAE9E5' },
+        { label: 'CAPA 2: CONMUTACIÓN CORE L3', y: Math.round(130 * yScale), h: Math.round(60 * yScale), color: '#F1F0EC' },
+        { label: 'CAPA 3: SEGMENTACIÓN & VLANS', y: Math.round(245 * yScale), h: Math.round(65 * yScale), color: '#EAE9E5' },
+        { label: 'CAPA 4: DISPOSITIVOS TERMINALES & HOSTS', y: Math.round(350 * yScale), h: Math.max(Math.round(120 * yScale), height - Math.round(365 * yScale)), color: '#F6F5F2' }
       ];
 
       const bandGroup = g.append('g').attr('class', 'layer-bands').attr('opacity', 0.5);
@@ -950,18 +961,18 @@ const NetworkTopologyD3Component: React.FC = () => {
   return (
     <div
       ref={containerRef}
-      className={`bg-[#FFFFFF] border border-[#141414] rounded-sm flex flex-col relative ${
-        isExpanded ? 'fixed inset-4 z-50 shadow-2xl overflow-hidden' : 'w-full'
+      className={`bg-[#FFFFFF] border border-[#141414] rounded-sm flex flex-col relative min-w-0 ${
+        isExpanded ? 'fixed inset-2 sm:inset-4 z-50 shadow-2xl overflow-hidden' : 'w-full'
       }`}
     >
       {/* Header Bar */}
       <div className="p-3 border-b border-[#141414] bg-[#FFFFFF] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="flex items-center space-x-2.5">
-          <div className="p-1.5 bg-[#141414] text-[#FFFFFF] rounded-sm">
+        <div className="flex items-center space-x-2.5 min-w-0">
+          <div className="p-1.5 bg-[#141414] text-[#FFFFFF] rounded-sm shrink-0">
             <GitFork className="w-4 h-4" />
           </div>
-          <div>
-            <div className="flex items-center space-x-2">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-sm font-serif font-bold text-[#141414]">
                 Topología Dinámica de Red (D3.js)
               </h3>
@@ -978,14 +989,14 @@ const NetworkTopologyD3Component: React.FC = () => {
         {/* Toolbar & Filters */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Quick Search */}
-          <div className="relative">
+          <div className="relative w-full sm:w-auto">
             <Search className="w-3.5 h-3.5 absolute left-2 top-2 text-[#555555]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar host, IP, vendor..."
-              className="pl-7 pr-2 py-1 text-xs font-mono bg-[#FFFFFF] border border-[#141414] rounded-sm focus:outline-none w-44"
+              className="pl-7 pr-2 py-1 text-xs font-mono bg-[#FFFFFF] border border-[#141414] rounded-sm focus:outline-none w-full sm:w-44"
             />
           </div>
 
@@ -1111,7 +1122,7 @@ const NetworkTopologyD3Component: React.FC = () => {
         />
 
         {/* Floating Legend Badge */}
-        <div className="absolute bottom-2.5 left-2.5 bg-[#FFFFFF]/95 backdrop-blur-xs border border-[#141414] rounded-sm p-2 text-[10px] font-mono text-[#141414] space-y-1 shadow-xs pointer-events-auto">
+        <div className="hidden sm:block absolute bottom-2.5 left-2.5 max-w-[calc(100%-1.25rem)] bg-[#FFFFFF]/95 backdrop-blur-xs border border-[#141414] rounded-sm p-2 text-[10px] font-mono text-[#141414] space-y-1 shadow-xs pointer-events-auto">
           <div className="font-serif font-bold text-xs border-b border-[#141414]/20 pb-0.5 mb-1 flex items-center justify-between">
             <span>Jerarquía de Red</span>
             <span className="text-[9px] text-[#555555] font-mono">{nodes.length} nodos</span>
@@ -1146,10 +1157,10 @@ const NetworkTopologyD3Component: React.FC = () => {
         {/* Hover Tooltip Card */}
         {hoveredNode && tooltipPos && (
           <div
-            className="absolute z-30 pointer-events-none bg-[#FFFFFF] border border-[#141414] rounded-sm p-3 shadow-lg text-xs font-mono w-64"
+            className="absolute z-30 pointer-events-none bg-[#FFFFFF] border border-[#141414] rounded-sm p-3 shadow-lg text-xs font-mono w-64 max-w-[calc(100%-1rem)]"
             style={{
-              left: Math.min(tooltipPos.x + 15, dimensions.width - 275),
-              top: Math.min(tooltipPos.y + 15, dimensions.height - 180)
+              left: Math.max(8, Math.min(tooltipPos.x + 15, dimensions.width - 268)),
+              top: Math.max(8, Math.min(tooltipPos.y + 15, dimensions.height - 180))
             }}
           >
             <div className="flex items-center justify-between border-b border-[#141414]/15 pb-1.5 mb-1.5">

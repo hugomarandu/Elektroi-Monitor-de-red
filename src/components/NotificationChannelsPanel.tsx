@@ -221,7 +221,7 @@ export const NotificationChannelsPanel: React.FC = () => {
     <div className="space-y-6">
       {/* Subtabs Selector Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FFFFFF] border border-[#141414] rounded-sm p-3">
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setActiveSubTab('channels')}
             className={`px-3 py-1.5 rounded-sm text-xs font-serif font-bold transition-all flex items-center space-x-1.5 border ${
@@ -258,7 +258,7 @@ export const NotificationChannelsPanel: React.FC = () => {
         )}
 
         {activeSubTab === 'history' && (
-          <div className="flex items-center space-x-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={exportDispatchesJson}
               className="px-2.5 py-1 bg-[#EAE9E5] hover:bg-[#D5D4CE] border border-[#141414]/30 rounded-sm text-xs font-serif transition-colors flex items-center space-x-1"
@@ -493,7 +493,7 @@ export const NotificationChannelsPanel: React.FC = () => {
         <div className="space-y-3">
           {/* Filters Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FFFFFF] border border-[#141414] rounded-sm p-3">
-            <div className="relative flex-1 max-w-sm">
+            <div className="relative flex-1 w-full sm:max-w-sm">
               <Search className="w-3.5 h-3.5 absolute left-2.5 top-2 text-[#141414]/50" />
               <input
                 type="text"
@@ -521,7 +521,7 @@ export const NotificationChannelsPanel: React.FC = () => {
 
           {/* Dispatches Table */}
           <div className="bg-[#FFFFFF] border border-[#141414] rounded-sm overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
+            <table className="w-full min-w-[680px] text-left text-xs border-collapse">
               <thead>
                 <tr className="border-b border-[#141414] bg-[#EAE9E5]">
                   <th className="p-3 font-serif font-bold text-[#141414]">Hora</th>
@@ -592,8 +592,8 @@ export const NotificationChannelsPanel: React.FC = () => {
       {/* Modal: New / Edit Notification Channel */}
       {showModal && (
         <div className="fixed inset-0 bg-[#141414]/60 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-          <div className="bg-[#FFFFFF] border-2 border-[#141414] rounded-sm max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#141414]/20 pb-3">
+          <div className="bg-[#FFFFFF] border-2 border-[#141414] rounded-sm max-w-lg w-full p-4 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-start sm:items-center justify-between gap-2 border-b border-[#141414]/20 pb-3">
               <div className="flex items-center space-x-2">
                 <Bell className="w-5 h-5 text-[#141414]" />
                 <h3 className="font-serif font-bold text-base text-[#141414]">
@@ -614,7 +614,7 @@ export const NotificationChannelsPanel: React.FC = () => {
                 <label className="text-xs font-serif font-bold text-[#141414]">
                   Tipo de Canal de Notificación
                 </label>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {[
                     { type: 'email' as const, label: 'Correo SMTP', icon: Mail },
                     { type: 'slack_teams' as const, label: 'Slack / Teams', icon: MessageSquare },
@@ -703,7 +703,7 @@ export const NotificationChannelsPanel: React.FC = () => {
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div className="space-y-1">
                       <label className="text-xs font-serif font-bold text-[#141414]">
                         Servidor SMTP Relay
@@ -808,7 +808,7 @@ export const NotificationChannelsPanel: React.FC = () => {
 
               {channelType === 'syslog' && (
                 <div className="space-y-3 bg-[#EAE9E5]/50 p-3 rounded-sm border border-[#141414]/20">
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div className="space-y-1">
                       <label className="text-xs font-serif font-bold text-[#141414]">
                         Servidor Host Syslog
@@ -881,7 +881,7 @@ export const NotificationChannelsPanel: React.FC = () => {
                 </div>
               )}
 
-              <div className="flex items-center justify-end space-x-2 pt-2 border-t border-[#141414]/20">
+              <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#141414]/20">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}

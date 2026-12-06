@@ -176,8 +176,8 @@ const LiveHealthDonutChart = React.memo<{
   chartColors: any;
 }>(({ statusData, healthPercent, onlineCount, warningCount, criticalCount, chartColors }) => {
   return (
-    <div id="chart-health-donut" className="bg-[#FFFFFF] border border-[#141414] rounded-sm p-4 shadow-none">
-      <div className="flex items-center justify-between mb-3">
+    <div id="chart-health-donut" className="bg-[#FFFFFF] border border-[#141414] rounded-sm p-4 shadow-none min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
           <h3 className="text-sm font-serif font-bold text-[#141414]">Estado de Salud General</h3>
           <p className="text-xs text-[#555555]">Distribución de estados en la infraestructura</p>
@@ -241,13 +241,13 @@ const LiveLatencyAreaChart = React.memo<{
   avgPing: string;
 }>(({ data, chartColors, avgPing }) => {
   return (
-    <div id="chart-latency-area" className="bg-[#FFFFFF] border border-[#141414] rounded-sm p-4 shadow-none lg:col-span-2">
-      <div className="flex items-center justify-between mb-3">
-        <div>
+    <div id="chart-latency-area" className="bg-[#FFFFFF] border border-[#141414] rounded-sm p-4 shadow-none lg:col-span-2 min-w-0">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <div className="min-w-0">
           <h3 className="text-sm font-serif font-bold text-[#141414]">Telemetría de Latencia en Vivo (ICMP RTT)</h3>
           <p className="text-xs text-[#555555]">Sondeo continuo de tiempos de respuesta en milisegundos</p>
         </div>
-        <div className="flex items-center space-x-3 text-xs font-mono">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono shrink-0">
           <span className="flex items-center text-[#141414]">
             <span className="w-2 h-2 rounded-full mr-1.5" style={{ backgroundColor: chartColors.primary }}></span> Latencia (ms)
           </span>
@@ -309,7 +309,7 @@ const CategoryFilterPills = React.memo<{
         </span>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-7 gap-2">
         {/* All */}
         <button
           id="filter-type-all"
@@ -479,7 +479,7 @@ const CriticalIncidentsSpotlight = React.memo<{
 
   return (
     <div id="section-critical-incidents" className="bg-[#FFFFFF] border border-[#9B1C1C] rounded-sm p-4 shadow-none">
-      <div className="flex items-center justify-between mb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <h3 className="text-sm font-serif font-bold text-[#9B1C1C] flex items-center space-x-2">
           <AlertTriangle className="w-4 h-4 text-[#9B1C1C]" />
           <span>Incidentes Relevantes en la Red</span>
@@ -510,8 +510,8 @@ const CriticalIncidentsSpotlight = React.memo<{
                   <AlertTriangle className="w-4 h-4 text-[#B45309]" />
                 )}
               </div>
-              <div>
-                <div className="flex items-center space-x-2">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="font-bold font-serif text-xs text-[#141414]">{alert.deviceName}</span>
                   <span className="text-[11px] font-mono text-[#555555]">({alert.deviceIp})</span>
                   <span className={`text-[10px] px-1.5 py-0.2 rounded-sm font-mono font-bold uppercase tracking-wider ${

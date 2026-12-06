@@ -132,13 +132,13 @@ export const AuditReportModal: React.FC<AuditReportModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#141414]/60 backdrop-blur-xs overflow-y-auto">
       <div className="relative w-full max-w-3xl bg-[#FFFFFF] border border-[#141414] rounded-sm shadow-2xl overflow-hidden my-auto max-h-[94vh] flex flex-col">
         {/* Modal Header */}
-        <div className="p-4 border-b border-[#141414] bg-[#141414] text-[#FFFFFF] flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <div className="p-2 bg-[#2b2b2b] rounded-sm text-[#38BDF8] border border-[#38BDF8]/40">
+        <div className="p-3.5 sm:p-4 border-b border-[#141414] bg-[#141414] text-[#FFFFFF] flex items-start sm:items-center justify-between gap-2 shrink-0">
+          <div className="flex items-start sm:items-center space-x-3 min-w-0">
+            <div className="p-2 bg-[#2b2b2b] rounded-sm text-[#38BDF8] border border-[#38BDF8]/40 shrink-0">
               <FileText className="w-5 h-5" />
             </div>
-            <div>
-              <div className="flex items-center space-x-2">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
                 <h3 className="font-serif font-bold text-base text-[#FFFFFF]">
                   Exportador de Reportes de Auditoría de Red en PDF
                 </h3>
@@ -160,7 +160,7 @@ export const AuditReportModal: React.FC<AuditReportModalProps> = ({
         </div>
 
         {/* Modal Content */}
-        <div className="p-5 overflow-y-auto space-y-5 flex-1 text-xs">
+        <div className="p-4 sm:p-5 overflow-y-auto space-y-5 flex-1 text-xs">
           {/* Success Banner */}
           {successMessage && (
             <div className="p-3 bg-[#E2F7E8] border border-[#0A5C28] text-[#0A5C28] rounded-sm flex items-center space-x-2 animate-fadeIn">
@@ -262,7 +262,7 @@ export const AuditReportModal: React.FC<AuditReportModalProps> = ({
               </div>
 
               {/* Devices included badge */}
-              <div className="text-[11px] text-[#555555] font-mono flex items-center justify-between pt-1 border-t border-[#E2E8F0]">
+              <div className="text-[11px] text-[#555555] font-mono flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#E2E8F0]">
                 <span>Equipos en este reporte: <strong className="text-[#141414] font-bold">{devicesToExport.length}</strong> de {devices.length}</span>
                 <span className="text-[10px] text-[#2563EB]">Formato apaisado (Landscape A4)</span>
               </div>
@@ -421,7 +421,7 @@ export const AuditReportModal: React.FC<AuditReportModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 border-t border-[#141414] bg-[#EAE9E5] flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="p-3.5 sm:p-4 border-t border-[#141414] bg-[#EAE9E5] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
           <div className="text-[11px] text-[#555555] font-mono flex items-center space-x-1.5">
             <ShieldCheck className="w-4 h-4 text-[#10B981]" />
             <span>Documento técnico listo para exportación formal</span>

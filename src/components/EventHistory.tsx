@@ -254,7 +254,7 @@ export const EventHistory: React.FC = () => {
               <History className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-serif font-bold text-[#141414] tracking-tight flex items-center gap-2">
+              <h2 className="text-lg font-serif font-bold text-[#141414] tracking-tight flex flex-wrap items-center gap-2">
                 Historial de Eventos y Auditoría NOC
                 <span className="text-[11px] font-mono font-bold px-2 py-0.5 bg-[#E2F7E8] text-[#0A5C28] border border-[#0A5C28] rounded-xs">
                   REGISTRO ACTIVO
@@ -361,7 +361,7 @@ export const EventHistory: React.FC = () => {
       <div className="bg-[#FFFFFF] border border-[#141414] rounded-sm p-3.5 space-y-3">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           {/* Quick Search */}
-          <div className="relative flex-1 max-w-md">
+          <div className="relative flex-1 w-full lg:max-w-md">
             <Search className="w-4 h-4 absolute left-2.5 top-2.5 text-[#555555]" />
             <input
               id="event-search-input"
@@ -382,7 +382,7 @@ export const EventHistory: React.FC = () => {
           </div>
 
           {/* View Mode & Sort Toggles */}
-          <div className="flex items-center space-x-2">
+          <div className="flex flex-wrap items-center gap-2">
             <div className="inline-flex rounded-sm border border-[#141414] overflow-hidden bg-[#FFFFFF]">
               <button
                 id="btn-view-timeline"
@@ -505,12 +505,12 @@ export const EventHistory: React.FC = () => {
               <Calendar className="w-3 h-3 text-[#555555]" />
               <span>Filtro por Fecha</span>
             </label>
-            <div className="flex items-center space-x-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <select
                 id="event-date-preset"
                 value={datePreset}
                 onChange={(e) => handleDatePresetChange(e.target.value as any)}
-                className="text-xs font-serif bg-[#FFFFFF] border border-[#141414] rounded-sm px-2 py-1.5 focus:outline-none"
+                className="w-full sm:w-auto text-xs font-serif bg-[#FFFFFF] border border-[#141414] rounded-sm px-2 py-1.5 focus:outline-none"
               >
                 <option value="all">Cualquier Fecha</option>
                 <option value="today">Hoy ({todayStr})</option>
@@ -520,7 +520,7 @@ export const EventHistory: React.FC = () => {
               </select>
 
               {datePreset === 'custom' && (
-                <div className="flex items-center space-x-1">
+                <div className="flex flex-wrap items-center gap-1">
                   <input
                     id="event-start-date"
                     type="date"
@@ -750,7 +750,7 @@ export const EventHistory: React.FC = () => {
         /* TABULAR VIEW */
         <div className="bg-[#FFFFFF] border border-[#141414] rounded-sm overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
+            <table className="w-full min-w-[740px] text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#EAE9E5] border-b border-[#141414] text-[#141414] font-serif font-bold">
                   <th className="p-2.5 font-mono text-[11px]">FECHA & HORA</th>
@@ -855,7 +855,7 @@ export const EventHistory: React.FC = () => {
         <div className="flex items-center space-x-2">
           <span>Mostrando: <strong className="text-[#141414]">{filteredLogs.length}</strong> de <strong className="text-[#141414]">{auditLogs.length}</strong> eventos registrados</span>
         </div>
-        <div className="flex items-center space-x-3 text-[11px]">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
           <span>Retención: Inmutable en memoria / Sincronizado con API</span>
           <span>•</span>
           <span className="text-[#0A5C28] font-bold">Filtro de severidad y fecha activo</span>

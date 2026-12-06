@@ -217,8 +217,8 @@ export const AlertsManager: React.FC = () => {
                     {alert.severity === 'critical' ? <AlertOctagon className="w-4 h-4" /> : <AlertTriangle className="w-4 h-4" />}
                   </div>
 
-                  <div>
-                    <div className="flex items-center space-x-2">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="font-serif font-bold text-sm text-[#141414]">{alert.deviceName}</span>
                       <span className="text-xs font-mono text-[#141414]">{alert.deviceIp}</span>
                       <span className={`text-[10px] uppercase font-mono font-bold px-1.5 py-0.5 rounded-sm border ${

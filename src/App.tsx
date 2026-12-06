@@ -33,12 +33,12 @@ const AppContent: React.FC = () => {
   } = useNetwork();
 
   return (
-    <div className="min-h-screen bg-[#E4E3E0] text-[#141414] flex flex-col font-sans selection:bg-[#141414] selection:text-[#E4E3E0]">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#E4E3E0] text-[#141414] flex flex-col font-sans selection:bg-[#141414] selection:text-[#E4E3E0]">
       {/* Top NOC Header */}
       <Header />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 lg:px-6 py-4">
+      <main className="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-5 lg:px-8 py-4 sm:py-5 min-w-0">
         {activeTab === 'dashboard' && <DashboardOverview />}
         {activeTab === 'devices' && <DeviceList />}
         {activeTab === 'topology' && <NetworkMapView />}
@@ -74,7 +74,7 @@ const AppContent: React.FC = () => {
 
       {/* Subdued NOC Footer */}
       <footer className="border-t border-[#141414] bg-[#DBD9D5] py-3 text-center text-xs text-[#555555]">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div className="max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
           <span className="font-serif tracking-tight text-[#141414] text-xs">Elektroi NMS • Plataforma de Telemetría y Monitoreo de Red en Tiempo Real</span>
           <span className="font-mono text-[11px] text-[#555555]">SNMPv2c/v3 • ICMP • Syslog • Raw Socket Poller Engine</span>
         </div>

@@ -177,9 +177,9 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#141414]/50 backdrop-blur-[2px] overflow-y-auto">
       <div className="relative w-full max-w-4xl bg-[#E4E3E0] border border-[#141414] rounded-sm shadow-none overflow-hidden my-auto max-h-[92vh] flex flex-col">
         {/* Modal Header */}
-        <div className="p-4 border-b border-[#141414] bg-[#FFFFFF] flex items-start justify-between">
-          <div className="flex items-start space-x-3.5">
-            <div className="p-2.5 bg-[#EAE9E5] border border-[#141414] rounded-sm text-[#141414]">
+        <div className="p-3 sm:p-4 border-b border-[#141414] bg-[#FFFFFF] flex flex-col sm:flex-row sm:items-start justify-between gap-3 shrink-0">
+          <div className="flex items-start space-x-3 min-w-0 flex-1">
+            <div className="p-2 sm:p-2.5 bg-[#EAE9E5] border border-[#141414] rounded-sm text-[#141414] shrink-0">
               {device.type === 'switch_router' && <Network className="w-5 h-5" />}
               {device.type === 'server_pc' && <Server className="w-5 h-5" />}
               {device.type === 'ip_phone' && <PhoneCall className="w-5 h-5" />}
@@ -187,8 +187,8 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
               {device.type === 'ups' && <BatteryCharging className="w-5 h-5" />}
               {device.type === 'onu' && <Radio className="w-5 h-5" />}
             </div>
-            <div>
-              <div className="flex items-center space-x-2.5">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <h3 className="text-base font-serif font-bold text-[#141414]">{device.name}</h3>
                 <span className="text-xs font-mono px-2 py-0.5 rounded-sm bg-[#EAE9E5] text-[#141414] border border-[#141414]/30">
                   {device.hostname}
@@ -249,6 +249,7 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
               </div>
               <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#555555] font-mono">
                 <span>IP: <strong className="text-[#141414]">{device.ipAddress}</strong></span>
+                <span>Alojado en: <strong className="text-[#141414]">{device.hostedIn?.trim() || 'Desconocido'}</strong></span>
                 <span>MAC: {device.macAddress}</span>
                 <span>SNMP: {device.snmpVersion}</span>
                 <span>Uptime: {device.uptimeDays.toFixed(1)} días</span>
@@ -257,7 +258,7 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-2 shrink-0 self-end sm:self-auto">
             <button
               onClick={() => openQuickDiagnostic(device)}
               className="px-2.5 py-1.5 rounded-sm bg-[#FFFBEB] hover:bg-[#D97706] hover:text-[#FFFFFF] text-[#92400E] border border-[#FCD34D] text-xs font-serif font-bold transition-all flex items-center space-x-1.5 cursor-pointer group"
@@ -294,10 +295,10 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
         </div>
 
         {/* Device Sub-navigation tabs */}
-        <div className="px-4 border-b border-[#141414] bg-[#EAE9E5] flex space-x-3 text-xs">
+        <div className="px-3 sm:px-4 border-b border-[#141414] bg-[#EAE9E5] flex items-center gap-3 sm:gap-4 text-xs overflow-x-auto no-scrollbar shrink-0">
           <button
             onClick={() => setActiveTab('metrics')}
-            className={`py-2 font-serif font-bold border-b-2 transition-all flex items-center space-x-1.5 ${
+            className={`py-2 font-serif font-bold border-b-2 transition-all flex items-center space-x-1.5 whitespace-nowrap shrink-0 ${
               activeTab === 'metrics'
                 ? 'border-[#141414] text-[#141414]'
                 : 'border-transparent text-[#555555] hover:text-[#141414]'
@@ -309,7 +310,7 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
 
           <button
             onClick={() => setActiveTab('availability')}
-            className={`py-2 font-serif font-bold border-b-2 transition-all flex items-center space-x-1.5 ${
+            className={`py-2 font-serif font-bold border-b-2 transition-all flex items-center space-x-1.5 whitespace-nowrap shrink-0 ${
               activeTab === 'availability'
                 ? 'border-[#141414] text-[#141414]'
                 : 'border-transparent text-[#555555] hover:text-[#141414]'
@@ -325,7 +326,7 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
           {device.switchMetrics && (
             <button
               onClick={() => setActiveTab('ports')}
-              className={`py-2 font-serif font-bold border-b-2 transition-all flex items-center space-x-1.5 ${
+              className={`py-2 font-serif font-bold border-b-2 transition-all flex items-center space-x-1.5 whitespace-nowrap shrink-0 ${
                 activeTab === 'ports'
                   ? 'border-[#141414] text-[#141414]'
                   : 'border-transparent text-[#555555] hover:text-[#141414]'
@@ -339,7 +340,7 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
           {device.serverMetrics && (
             <button
               onClick={() => setActiveTab('services')}
-              className={`py-2 font-serif font-bold border-b-2 transition-all flex items-center space-x-1.5 ${
+              className={`py-2 font-serif font-bold border-b-2 transition-all flex items-center space-x-1.5 whitespace-nowrap shrink-0 ${
                 activeTab === 'services'
                   ? 'border-[#141414] text-[#141414]'
                   : 'border-transparent text-[#555555] hover:text-[#141414]'
@@ -352,7 +353,7 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
 
           <button
             onClick={() => setActiveTab('snmp')}
-            className={`py-2 font-serif font-bold border-b-2 transition-all flex items-center space-x-1.5 ${
+            className={`py-2 font-serif font-bold border-b-2 transition-all flex items-center space-x-1.5 whitespace-nowrap shrink-0 ${
               activeTab === 'snmp'
                 ? 'border-[#141414] text-[#141414]'
                 : 'border-transparent text-[#555555] hover:text-[#141414]'
@@ -364,7 +365,7 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
 
           <button
             onClick={() => setActiveTab('diagnostics')}
-            className={`py-2 font-serif font-bold border-b-2 transition-all flex items-center space-x-1.5 ${
+            className={`py-2 font-serif font-bold border-b-2 transition-all flex items-center space-x-1.5 whitespace-nowrap shrink-0 ${
               activeTab === 'diagnostics'
                 ? 'border-[#141414] text-[#141414]'
                 : 'border-transparent text-[#555555] hover:text-[#141414]'
@@ -694,7 +695,7 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
                     </h4>
                     <p className="text-[11px] text-[#555555] font-serif">Ronda de sondeos ICMP periódicos hacia {device.ipAddress}</p>
                   </div>
-                  <div className="flex items-center space-x-3 text-xs font-mono">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono">
                     <span className="text-[#555555]">Actual: <strong className="text-[#141414] font-bold">{device.ping.currentLatencyMs} ms</strong></span>
                     <span className="text-[#555555]">Pérdida: <strong className={device.ping.packetLossPercent > 0 ? 'text-[#9B1C1C]' : 'text-[#0A5C28]'}>{device.ping.packetLossPercent}%</strong></span>
                     <span className="text-[#555555]">Jitter: <strong className="text-[#141414]">{device.ping.jitterMs} ms</strong></span>
@@ -798,11 +799,11 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
 
                   {/* Port Matrix Preview */}
                   <div className="bg-[#FFFFFF] p-3.5 rounded-sm border border-[#141414]">
-                    <div className="flex items-center justify-between mb-2">
+                    <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
                       <span className="font-serif font-bold text-[#141414] text-xs">Vista de Panel Frontal (Puertos RJ45/SFP)</span>
                       <span className="text-[#555555] text-[10px] font-serif">Haz clic en cualquier puerto para ver telemetría de interfaz</span>
                     </div>
-                    <div className="grid grid-cols-12 sm:grid-cols-16 gap-1 bg-[#EAE9E5] p-2 rounded-sm border border-[#141414]/20">
+                    <div className="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-12 lg:grid-cols-16 gap-1 bg-[#EAE9E5] p-2 rounded-sm border border-[#141414]/20">
                       {device.switchMetrics.ports.map(port => (
                         <button
                           key={port.id}
@@ -957,7 +958,7 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
                       </span>
                     </div>
                   </div>
-                  <div className="p-2 bg-[#EAE9E5] rounded-sm text-[#141414] font-mono text-[11px] flex justify-between">
+                  <div className="p-2 bg-[#EAE9E5] rounded-sm text-[#141414] font-mono text-[11px] flex flex-wrap justify-between gap-2">
                     <span>Servidor PBX: {device.phoneMetrics.pbxServer}</span>
                     <span>Jitter Buffer: {device.phoneMetrics.jitterBufferMs} ms</span>
                   </div>
@@ -967,7 +968,7 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
               {/* 4. PRINTERS */}
               {device.printerMetrics && (
                 <div className="bg-[#FFFFFF] p-3.5 rounded-sm border border-[#141414] space-y-3">
-                  <div className="flex justify-between items-center">
+                  <div className="flex flex-wrap justify-between items-center gap-2">
                     <h4 className="text-sm font-serif font-bold text-[#141414] flex items-center space-x-1.5">
                       <Printer className="w-4 h-4 text-[#141414]" />
                       <span>Niveles de Consumibles & Estado Mecánico</span>
@@ -1067,7 +1068,7 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
               {/* 5. UPS */}
               {device.upsMetrics && (
                 <div className="bg-[#FFFFFF] p-3.5 rounded-sm border border-[#141414] space-y-3">
-                  <div className="flex justify-between items-center">
+                  <div className="flex flex-wrap justify-between items-center gap-2">
                     <h4 className="text-sm font-serif font-bold text-[#141414] flex items-center space-x-1.5">
                       <BatteryCharging className="w-4 h-4 text-[#141414]" />
                       <span>Telemetría Eléctrica & Batería en Tiempo Real</span>
@@ -1118,7 +1119,7 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
           {activeTab === 'ports' && device.switchMetrics && (
             <div className="space-y-3">
               <div className="bg-[#FFFFFF] p-3.5 rounded-sm border border-[#141414] overflow-x-auto">
-                <table className="w-full text-left text-xs">
+                <table className="w-full min-w-[640px] text-left text-xs">
                   <thead className="bg-[#EAE9E5] text-[#141414] uppercase font-serif text-[11px] border-b border-[#141414]">
                     <tr>
                       <th className="p-2">Puerto</th>
@@ -1170,10 +1171,10 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
                 {device.serverMetrics.services.map(srv => (
                   <div
                     key={srv.id}
-                    className="p-2.5 bg-[#F6F5F2] rounded-sm border border-[#141414]/20 flex items-center justify-between"
+                    className="p-2.5 bg-[#F6F5F2] rounded-sm border border-[#141414]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                   >
-                    <div>
-                      <div className="flex items-center space-x-2">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="font-serif font-bold text-[#141414] text-xs">{srv.name}</span>
                         <span className="font-mono text-[10px] text-[#141414] bg-[#FFFFFF] px-1.5 py-0.5 rounded-sm border border-[#141414]">
                           {srv.protocol}:{srv.port}
@@ -1181,7 +1182,7 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
                       </div>
                       {srv.details && <p className="text-[11px] text-[#555555] mt-0.5 font-mono">{srv.details}</p>}
                     </div>
-                    <div className="flex items-center space-x-4 text-xs font-mono">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono shrink-0">
                       <span className="text-[#555555]">Latencia: <strong className="text-[#141414]">{srv.latencyMs}ms</strong></span>
                       <span className="text-[#555555]">Uptime: <strong className="text-[#0A5C28]">{srv.uptimePercent}%</strong></span>
                       <span className={`px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase ${
@@ -1205,23 +1206,23 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
             <div className="bg-[#FFFFFF] p-3.5 rounded-sm border border-[#141414] font-mono text-xs space-y-2.5">
               <h4 className="text-xs font-serif font-bold text-[#141414] uppercase">Mapeo de MIBs y OIDs SNMP</h4>
               <div className="space-y-1.5 text-[#141414]">
-                <div className="p-2 bg-[#F6F5F2] rounded-sm border border-[#141414]/20 flex justify-between">
+                <div className="p-2 bg-[#F6F5F2] rounded-sm border border-[#141414]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <span className="text-[#141414] font-bold">sysDescr (.1.3.6.1.2.1.1.1.0)</span>
-                  <span className="text-[#555555] truncate max-w-md">{device.vendor} {device.model} Software Release</span>
+                  <span className="text-[#555555] truncate max-w-full sm:max-w-md">{device.vendor} {device.model} Software Release</span>
                 </div>
-                <div className="p-2 bg-[#F6F5F2] rounded-sm border border-[#141414]/20 flex justify-between">
+                <div className="p-2 bg-[#F6F5F2] rounded-sm border border-[#141414]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <span className="text-[#141414] font-bold">sysUpTime (.1.3.6.1.2.1.1.3.0)</span>
                   <span className="text-[#555555]">{Math.round(device.uptimeDays * 86400 * 100)} timeticks</span>
                 </div>
-                <div className="p-2 bg-[#F6F5F2] rounded-sm border border-[#141414]/20 flex justify-between">
+                <div className="p-2 bg-[#F6F5F2] rounded-sm border border-[#141414]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <span className="text-[#141414] font-bold">ifTable / ifXTable (.1.3.6.1.2.1.31)</span>
                   <span className="text-[#555555]">64-bit HC Octets (High Capacity Counters)</span>
                 </div>
-                <div className="p-2 bg-[#F6F5F2] rounded-sm border border-[#141414]/20 flex justify-between">
+                <div className="p-2 bg-[#F6F5F2] rounded-sm border border-[#141414]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <span className="text-[#141414] font-bold">HOST-RESOURCES-MIB (.1.3.6.1.2.1.25)</span>
                   <span className="text-[#555555]">hrProcessorLoad & hrStorageUsed</span>
                 </div>
-                <div className="p-2 bg-[#F6F5F2] rounded-sm border border-[#141414]/20 flex justify-between">
+                <div className="p-2 bg-[#F6F5F2] rounded-sm border border-[#141414]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <span className="text-[#141414] font-bold">UPS-MIB (.1.3.6.1.2.1.33)</span>
                   <span className="text-[#555555]">upsBatteryStatus & upsOutputPercentLoad</span>
                 </div>
@@ -1260,7 +1261,7 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
                       ? 'bg-[#E2F7E8] text-[#0A5C28] border-[#0A5C28]'
                       : 'bg-[#FDE8E8] text-[#9B1C1C] border-[#9B1C1C]'
                   }`}>
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-bold flex items-center space-x-1.5">
                         {livePingResult.online ? <CheckCircle2 className="w-4 h-4" /> : <AlertTriangle className="w-4 h-4" />}
                         <span>{livePingResult.online ? '¡HOST RESPONDE CORRECTAMENTE!' : 'HOST FUERA DE LÍNEA'}</span>
@@ -1380,7 +1381,7 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-3.5 border-t border-[#141414] bg-[#FFFFFF] flex items-center justify-between text-xs text-[#555555]">
+        <div className="p-3.5 border-t border-[#141414] bg-[#FFFFFF] flex flex-wrap items-center justify-between gap-2 text-xs text-[#555555] shrink-0">
           <span className="flex items-center space-x-1 font-mono">
             <MapPin className="w-3.5 h-3.5 text-[#555555]" />
             <span>{device.location} {device.rackPosition ? `• ${device.rackPosition}` : ''}</span>

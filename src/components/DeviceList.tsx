@@ -33,11 +33,14 @@ import {
   Sunrise,
   Wrench,
   ShieldCheck,
-  Sliders
+  Sliders,
+  ChevronDown,
+  ChevronRight,
+  Cloud
 } from 'lucide-react';
 import { useNetwork } from '../context/NetworkContext';
 import { NetworkDevice, DeviceType, DeviceStatus, RealPingResult, RealPortResult, AvailabilityProfile } from '../types';
-import { BulkImportModal } from './BulkImportModal';
+import { BulkImportModal, HOSTED_GROUP_RULES } from './BulkImportModal';
 
 export type ExtendedDeviceCategory =
   | 'all'
@@ -170,6 +173,7 @@ export const DeviceList: React.FC = () => {
   const [copiedIp, setCopiedIp] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const [sortBy, setSortBy] = useState<'name' | 'ip' | 'latency' | 'status'>('name');
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
 
   // Add Device Modal State
   const [showAddModal, setShowAddModal] = useState<boolean>(false);
@@ -411,6 +415,7 @@ export const DeviceList: React.FC = () => {
             const matchModel = dev.model.toLowerCase().includes(term);
             const matchLocation = dev.location.toLowerCase().includes(term);
             const matchRack = (dev.rackPosition || '').toLowerCase().includes(term);
+            const matchHostedIn = (dev.hostedIn?.trim() || 'Desconocido').toLowerCase().includes(term);
             const matchSnmp = dev.snmpVersion.toLowerCase().includes(term);
 
             // Device specific metrics
@@ -420,7 +425,7 @@ export const DeviceList: React.FC = () => {
             if (dev.printerMetrics?.printerState?.toLowerCase().includes(term)) matchSpecific = true;
             if (dev.serverMetrics?.services?.some(s => s.name.toLowerCase().includes(term))) matchSpecific = true;
 
-            matched = matchName || matchIp || matchHost || matchMac || matchVendor || matchModel || matchLocation || matchRack || matchSnmp || matchSpecific;
+            matched = matchName || matchIp || matchHost || matchMac || matchVendor || matchModel || matchLocation || matchRack || matchHostedIn || matchSnmp || matchSpecific;
           }
 
           if (!matched) return false;
@@ -453,6 +458,59 @@ export const DeviceList: React.FC = () => {
       return 0;
     });
   }, [filteredDevices, sortBy]);
+
+  // Group devices by hostedIn ("Alojado en") so CSV batches remain cleanly separated
+  const groupedDevices = useMemo(() => {
+    const groupsMap = new Map<string, NetworkDevice[]>();
+    for (const dev of sortedDevices) {
+      const groupName = dev.hostedIn?.trim() || 'Desconocido';
+      const bucket = groupsMap.get(groupName);
+      if (bucket) {
+        bucket.push(dev);
+      } else {
+        groupsMap.set(groupName, [dev]);
+      }
+    }
+
+    const canonicalOrder = HOSTED_GROUP_RULES.map(rule => rule.group);
+    return Array.from(groupsMap.entries())
+      .sort(([a], [b]) => {
+        if (a === 'Desconocido' && b !== 'Desconocido') return 1;
+        if (b === 'Desconocido' && a !== 'Desconocido') return -1;
+        const idxA = canonicalOrder.indexOf(a);
+        const idxB = canonicalOrder.indexOf(b);
+        if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+        if (idxA !== -1) return -1;
+        if (idxB !== -1) return 1;
+        return a.localeCompare(b, undefined, { sensitivity: 'base' });
+      })
+      .map(([groupName, items]) => ({
+        groupName,
+        items,
+        onlineCount: items.filter(d => d.status === 'online').length,
+        warningCount: items.filter(d => d.status === 'warning').length,
+        offlineCount: items.filter(d => d.status === 'offline' || d.status === 'critical').length
+      }));
+  }, [sortedDevices]);
+
+  const toggleGroupCollapse = (groupName: string) => {
+    setCollapsedGroups(prev => ({ ...prev, [groupName]: !prev[groupName] }));
+  };
+
+  const areAllGroupsCollapsed =
+    groupedDevices.length > 0 && groupedDevices.every(g => Boolean(collapsedGroups[g.groupName]));
+
+  const handleToggleAllGroups = () => {
+    if (areAllGroupsCollapsed) {
+      setCollapsedGroups({});
+    } else {
+      const next: Record<string, boolean> = {};
+      groupedDevices.forEach(g => {
+        next[g.groupName] = true;
+      });
+      setCollapsedGroups(next);
+    }
+  };
 
   const handleSelectCategory = (cat: ExtendedDeviceCategory) => {
     setExtendedFilterType(cat);
@@ -602,7 +660,7 @@ export const DeviceList: React.FC = () => {
               ref={searchInputRef}
               id="input-search-devices"
               type="text"
-              placeholder="Buscar por Nombre, IP, MAC, Hostname, Ubicación, Modelo (o usar type:ups, status:offline)..."
+              placeholder="Buscar por Nombre, IP, MAC, Hostname, Alojado en, Ubicación (o type:ups, status:offline)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-9 pr-16 py-2 bg-[#FFFFFF] border border-[#141414] rounded-sm text-xs text-[#141414] placeholder-[#777777] focus:outline-none focus:ring-1 focus:ring-[#141414] font-mono"
@@ -847,12 +905,12 @@ export const DeviceList: React.FC = () => {
 
       {/* Counter summary & Quick NOC presets */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#555555] px-1 font-serif">
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span>
             Mostrando <strong className="text-[#141414] font-mono">{sortedDevices.length}</strong> de <span className="font-mono">{devices.length}</span> dispositivos
           </span>
-          <span className="text-[#888888]">•</span>
-          <div className="flex items-center space-x-2 text-[11px] font-mono">
+          <span className="text-[#888888] hidden sm:inline">•</span>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-mono">
             <span className="text-[#0A5C28] font-bold">🟢 {counts.byStatus.online} Online</span>
             <span className="text-[#8C5302] font-bold">🟡 {counts.byStatus.warning} Warning</span>
             <span className="text-[#9B1C1C] font-bold">🔴 {counts.byStatus.offline} Offline</span>
@@ -860,7 +918,7 @@ export const DeviceList: React.FC = () => {
         </div>
 
         {/* Quick Presets for NOC */}
-        <div className="flex items-center space-x-1.5 text-[11px]">
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
           <span className="text-[#777777] hidden md:inline">Atajos NOC:</span>
           <button
             onClick={() => {
@@ -930,215 +988,396 @@ export const DeviceList: React.FC = () => {
         </div>
       )}
 
-      {/* Grid View */}
-      {viewMode === 'grid' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
-          {sortedDevices.map(dev => (
-            <div
-              key={dev.id}
-              onClick={() => setSelectedDevice(dev)}
-              className="bg-[#FFFFFF] border border-[#141414] hover:border-[#000000] rounded-sm p-3.5 shadow-none transition-all cursor-pointer flex flex-col justify-between group"
-            >
-              {/* Card Header */}
-              <div>
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center space-x-2.5">
-                    <div className="p-1.5 bg-[#EAE9E5] rounded-sm border border-[#141414]/30">
-                      {getDeviceIcon(dev)}
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-serif font-bold text-[#141414] group-hover:underline transition-colors">
-                        {dev.name}
-                      </h4>
-                      <p className="text-[11px] text-[#555555] font-mono">{dev.vendor} • {dev.model}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center space-x-1.5">
-                    {getStatusBadge(dev.status)}
-                    <button
-                      onClick={(e) => handleDeleteDevice(dev.id, dev.name, e)}
-                      className="p-1 text-[#888888] hover:text-[#9B1C1C] hover:bg-[#FDE8E8] rounded-xs transition-colors"
-                      title="Eliminar dispositivo del monitoreo"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Networking identifiers */}
-                <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs bg-[#F6F5F2] p-2 rounded-sm border border-[#141414]/20 font-mono">
-                  <div className="flex items-center justify-between pr-2 border-r border-[#141414]/20">
-                    <span className="text-[#555555] text-[10px]">IP:</span>
-                    <button
-                      onClick={(e) => handleCopyIp(dev.ipAddress, e)}
-                      className="text-[#141414] hover:underline font-bold flex items-center space-x-1"
-                      title="Copiar IP"
-                    >
-                      <span>{dev.ipAddress}</span>
-                      {copiedIp === dev.ipAddress ? (
-                        <Check className="w-3 h-3 text-[#0A5C28]" />
-                      ) : (
-                        <Copy className="w-3 h-3 text-[#555555]" />
-                      )}
-                    </button>
-                  </div>
-                  <div className="flex items-center justify-between pl-1">
-                    <span className="text-[#555555] text-[10px]">Ping:</span>
-                    <span className="text-[#141414] font-bold">
-                      {dev.ping.currentLatencyMs.toFixed(1)}ms
-                    </span>
-                  </div>
-                </div>
-
-                {/* Telemetry teaser */}
-                <div className="mt-2.5">
-                  {dev.switchMetrics && (
-                    <div className="text-xs space-y-1">
-                      <div className="flex justify-between text-[#555555] text-[11px] font-mono">
-                        <span>Puertos Up: <strong className="text-[#0A5C28]">{dev.switchMetrics.portsUp}/{dev.switchMetrics.portsTotal}</strong></span>
-                        <span>{(dev.switchMetrics.totalRxMbps / 1000).toFixed(1)} Gbps</span>
-                      </div>
-                    </div>
-                  )}
-                  {dev.serverMetrics && (
-                    <div className="text-xs space-y-1 font-mono text-[11px]">
-                      <div className="flex justify-between text-[#555555]">
-                        <span>CPU: <strong className="text-[#141414]">{dev.serverMetrics.cpuUsagePercent}%</strong></span>
-                        <span>RAM: <strong className="text-[#141414]">{dev.serverMetrics.ramUsagePercent}%</strong></span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Card Footer */}
-              <div className="mt-3 pt-2.5 border-t border-[#141414]/15 flex items-center justify-between text-[11px] text-[#555555] font-serif">
-                <span>{dev.location}</span>
-                <div className="flex items-center space-x-1.5">
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      openQuickDiagnostic(dev);
-                    }}
-                    className="text-[10px] text-[#92400E] bg-[#FFFBEB] hover:bg-[#D97706] hover:text-[#FFFFFF] border border-[#FCD34D] font-mono font-bold flex items-center space-x-1 px-2 py-0.5 rounded-xs transition-colors cursor-pointer group"
-                    title="Diagnóstico Rápido: Ejecución simultánea de Ping, Traceroute y SNMP"
-                  >
-                    <Zap className="w-3 h-3 text-[#D97706] group-hover:text-[#FFFFFF] transition-colors" />
-                    <span>Diagnóstico</span>
-                  </button>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      openAuditReport(dev);
-                    }}
-                    className="text-[10px] text-[#0284C7] hover:text-[#141414] font-mono flex items-center space-x-1 px-1.5 py-0.5 rounded-xs hover:bg-[#EAE9E5] transition-colors cursor-pointer"
-                    title="Exportar ficha técnica y auditoría en PDF de este equipo"
-                  >
-                    <FileText className="w-3 h-3" />
-                    <span>PDF</span>
-                  </button>
-                  <span className="font-mono text-[10px] hidden sm:inline">Sondeo: {dev.lastPolled}</span>
-                </div>
-              </div>
-            </div>
-          ))}
+      {/* Group Controls Summary Bar */}
+      {sortedDevices.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-[#FFFFFF] border border-[#141414] rounded-sm px-3 py-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 font-serif">
+            <span className="font-bold text-[#141414] flex items-center space-x-1.5">
+              <Cloud className="w-3.5 h-3.5 text-[#555555]" />
+              <span>Grupos de Alojamiento ({groupedDevices.length}):</span>
+            </span>
+            <span className="text-[11px] text-[#555555] font-mono">
+              {sortedDevices.length} dispositivo{sortedDevices.length !== 1 ? 's' : ''}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={handleToggleAllGroups}
+            className="px-2.5 py-1 bg-[#F6F5F2] hover:bg-[#141414] hover:text-[#FFFFFF] text-[#141414] border border-[#141414]/40 rounded-xs text-[11px] font-serif font-bold flex items-center space-x-1 transition-colors cursor-pointer"
+          >
+            {areAllGroupsCollapsed ? (
+              <>
+                <ChevronDown className="w-3.5 h-3.5" />
+                <span>Expandir todos</span>
+              </>
+            ) : (
+              <>
+                <ChevronRight className="w-3.5 h-3.5" />
+                <span>Contraer todos</span>
+              </>
+            )}
+          </button>
         </div>
       )}
 
-      {/* Table View */}
-      {viewMode === 'table' && (
-        <div className="bg-[#FFFFFF] border border-[#141414] rounded-sm overflow-hidden">
-          <table className="w-full text-left text-xs border-collapse font-serif">
-            <thead>
-              <tr className="border-b border-[#141414] bg-[#EAE9E5] text-[#141414]">
-                <th className="px-4 py-2.5">Equipo</th>
-                <th className="px-4 py-2.5">Tipo</th>
-                <th className="px-4 py-2.5">Dirección IP</th>
-                <th className="px-4 py-2.5">Estado</th>
-                <th className="px-4 py-2.5">Latencia</th>
-                <th className="px-4 py-2.5">Ubicación</th>
-                <th className="px-4 py-2.5 text-right">Acción</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#141414]/15">
-              {sortedDevices.map(dev => (
-                <tr
-                  key={dev.id}
-                  onClick={() => setSelectedDevice(dev)}
-                  className="hover:bg-[#F9F8F5] cursor-pointer transition-colors"
+      {/* Grid View (Grouped & Collapsible) */}
+      {viewMode === 'grid' && sortedDevices.length > 0 && (
+        <div className="space-y-3">
+          {groupedDevices.map(({ groupName, items, onlineCount, warningCount, offlineCount }) => {
+            const isCollapsed = Boolean(collapsedGroups[groupName]);
+            const isUnknownGroup = groupName === 'Desconocido';
+
+            return (
+              <div key={groupName} className="bg-[#FFFFFF] border border-[#141414] rounded-sm overflow-hidden">
+                {/* Collapsible Group Header */}
+                <button
+                  type="button"
+                  onClick={() => toggleGroupCollapse(groupName)}
+                  aria-expanded={!isCollapsed}
+                  className="w-full px-3.5 py-2.5 bg-[#EAE9E5] hover:bg-[#DFDDD8] border-b border-[#141414]/20 flex flex-wrap items-center justify-between gap-2 text-left transition-colors cursor-pointer"
                 >
-                  <td className="px-4 py-2.5">
-                    <div className="flex items-center space-x-2">
-                      {getDeviceIcon(dev)}
-                      <div>
-                        <div className="font-serif font-bold text-[#141414]">{dev.name}</div>
-                        <div className="text-[10px] text-[#555555] font-mono">{dev.vendor} {dev.model}</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="px-4 py-2.5 font-serif text-[#141414]">
-                    {isRouterDevice(dev)
-                      ? 'Router'
-                      : dev.type === 'switch_router'
-                      ? 'Switch'
-                      : dev.type === 'ups'
-                      ? 'Sistema UPS'
-                      : dev.type === 'server_pc'
-                      ? 'Servidor / PC'
-                      : dev.type === 'ip_phone'
-                      ? 'Teléfono IP'
-                      : dev.type === 'onu'
-                      ? 'ONU'
-                      : 'Impresora'}
-                  </td>
-                  <td className="px-4 py-2.5 font-mono text-[#141414] font-bold">
-                    {dev.ipAddress}
-                  </td>
-                  <td className="px-4 py-2.5">
-                    {getStatusBadge(dev.status)}
-                  </td>
-                  <td className="px-4 py-2.5 font-mono">
-                    {dev.ping.currentLatencyMs.toFixed(1)} ms
-                  </td>
-                  <td className="px-4 py-2.5 text-[#555555] font-mono text-[11px]">
-                    {dev.location}
-                  </td>
-                  <td className="px-4 py-2.5 text-right">
-                    <div className="flex items-center justify-end space-x-1.5" onClick={e => e.stopPropagation()}>
-                      <button
-                        onClick={() => openQuickDiagnostic(dev)}
-                        className="px-2.5 py-1 rounded-sm bg-[#FFFBEB] hover:bg-[#D97706] hover:text-[#FFFFFF] text-[#92400E] border border-[#FCD34D] font-medium transition-all text-xs flex items-center space-x-1 cursor-pointer group"
-                        title="Diagnóstico Rápido: Ejecución simultánea de Ping, Traceroute y verificación SNMP"
-                      >
-                        <Zap className="w-3.5 h-3.5 text-[#D97706] group-hover:text-[#FFFFFF] transition-colors" />
-                        <span>Diagnóstico Rápido</span>
-                      </button>
-                      <button
+                  <div className="flex items-center space-x-2.5 min-w-0">
+                    {isCollapsed ? (
+                      <ChevronRight className="w-4 h-4 text-[#141414] shrink-0" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4 text-[#141414] shrink-0" />
+                    )}
+                    {isUnknownGroup ? (
+                      <Server className="w-4 h-4 text-[#555555] shrink-0" />
+                    ) : (
+                      <Cloud className="w-4 h-4 text-[#141414] shrink-0" />
+                    )}
+                    <span className="font-serif font-bold text-sm text-[#141414] truncate">
+                      {groupName}
+                    </span>
+                    <span className="px-2 py-0.5 bg-[#FFFFFF] border border-[#141414]/30 rounded-xs font-mono text-[10px] font-bold text-[#141414] shrink-0">
+                      {items.length} {items.length === 1 ? 'equipo' : 'equipos'}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center space-x-2 text-[10px] font-mono shrink-0">
+                    {onlineCount > 0 && (
+                      <span className="px-1.5 py-0.5 bg-[#E2F7E8] text-[#0A5C28] border border-[#0A5C28]/30 rounded-xs font-bold">
+                        {onlineCount} online
+                      </span>
+                    )}
+                    {warningCount > 0 && (
+                      <span className="px-1.5 py-0.5 bg-[#FEF5E7] text-[#8C5302] border border-[#8C5302]/30 rounded-xs font-bold">
+                        {warningCount} alerta
+                      </span>
+                    )}
+                    {offlineCount > 0 && (
+                      <span className="px-1.5 py-0.5 bg-[#FDE8E8] text-[#9B1C1C] border border-[#9B1C1C]/30 rounded-xs font-bold">
+                        {offlineCount} offline
+                      </span>
+                    )}
+                  </div>
+                </button>
+
+                {/* Collapsible Group Cards */}
+                {!isCollapsed && (
+                  <div className="p-3 bg-[#F6F5F2]/50 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+                    {items.map(dev => (
+                      <div
+                        key={dev.id}
                         onClick={() => setSelectedDevice(dev)}
-                        className="px-2.5 py-1 rounded-sm bg-[#FFFFFF] hover:bg-[#141414] hover:text-[#FFFFFF] text-[#141414] border border-[#141414] font-medium transition-all text-xs cursor-pointer"
+                        className="bg-[#FFFFFF] border border-[#141414] hover:border-[#000000] rounded-sm p-3.5 shadow-none transition-all cursor-pointer flex flex-col justify-between group"
                       >
-                        Inspeccionar
-                      </button>
-                      <button
-                        onClick={() => openAuditReport(dev)}
-                        className="p-1 text-[#555555] hover:text-[#0284C7] hover:bg-[#F0F9FF] border border-transparent hover:border-[#BAE6FD] rounded-xs transition-colors cursor-pointer"
-                        title={`Exportar Ficha Técnica de Auditoría PDF (${dev.name})`}
-                      >
-                        <FileText className="w-3.5 h-3.5" />
-                      </button>
-                      <button
-                        onClick={(e) => handleDeleteDevice(dev.id, dev.name, e)}
-                        className="p-1 text-[#888888] hover:text-[#9B1C1C] hover:bg-[#FDE8E8] rounded-xs transition-colors cursor-pointer"
-                        title="Eliminar"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                        {/* Card Header */}
+                        <div>
+                          <div className="flex items-start justify-between">
+                            <div className="flex items-center space-x-2.5">
+                              <div className="p-1.5 bg-[#EAE9E5] rounded-sm border border-[#141414]/30">
+                                {getDeviceIcon(dev)}
+                              </div>
+                              <div>
+                                <h4 className="text-sm font-serif font-bold text-[#141414] group-hover:underline transition-colors">
+                                  {dev.name}
+                                </h4>
+                                <p className="text-[11px] text-[#555555] font-mono">{dev.vendor} • {dev.model}</p>
+                              </div>
+                            </div>
+                            <div className="flex items-center space-x-1.5">
+                              {getStatusBadge(dev.status)}
+                              <button
+                                onClick={(e) => handleDeleteDevice(dev.id, dev.name, e)}
+                                className="p-1 text-[#888888] hover:text-[#9B1C1C] hover:bg-[#FDE8E8] rounded-xs transition-colors"
+                                title="Eliminar dispositivo del monitoreo"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* Networking identifiers */}
+                          <div className="mt-2.5 space-y-1.5 text-xs bg-[#F6F5F2] p-2 rounded-sm border border-[#141414]/20 font-mono">
+                            <div className="grid grid-cols-2 gap-2">
+                              <div className="flex items-center justify-between pr-2 border-r border-[#141414]/20">
+                                <span className="text-[#555555] text-[10px]">IP:</span>
+                                <button
+                                  onClick={(e) => handleCopyIp(dev.ipAddress, e)}
+                                  className="text-[#141414] hover:underline font-bold flex items-center space-x-1"
+                                  title="Copiar IP"
+                                >
+                                  <span>{dev.ipAddress}</span>
+                                  {copiedIp === dev.ipAddress ? (
+                                    <Check className="w-3 h-3 text-[#0A5C28]" />
+                                  ) : (
+                                    <Copy className="w-3 h-3 text-[#555555]" />
+                                  )}
+                                </button>
+                              </div>
+                              <div className="flex items-center justify-between pl-1">
+                                <span className="text-[#555555] text-[10px]">Ping:</span>
+                                <span className="text-[#141414] font-bold">
+                                  {dev.ping.currentLatencyMs.toFixed(1)}ms
+                                </span>
+                              </div>
+                            </div>
+                            <div className="pt-1 border-t border-[#141414]/10 flex items-center justify-between text-[10px]">
+                              <span className="text-[#555555]">MAC:</span>
+                              <span className="text-[#141414] font-bold">{dev.macAddress?.trim() || 'Desconocido'}</span>
+                            </div>
+                          </div>
+
+                          {/* Telemetry teaser */}
+                          <div className="mt-2.5">
+                            {dev.switchMetrics && (
+                              <div className="text-xs space-y-1">
+                                <div className="flex justify-between text-[#555555] text-[11px] font-mono">
+                                  <span>Puertos Up: <strong className="text-[#0A5C28]">{dev.switchMetrics.portsUp}/{dev.switchMetrics.portsTotal}</strong></span>
+                                  <span>{(dev.switchMetrics.totalRxMbps / 1000).toFixed(1)} Gbps</span>
+                                </div>
+                              </div>
+                            )}
+                            {dev.serverMetrics && (
+                              <div className="text-xs space-y-1 font-mono text-[11px]">
+                                <div className="flex justify-between text-[#555555]">
+                                  <span>CPU: <strong className="text-[#141414]">{dev.serverMetrics.cpuUsagePercent}%</strong></span>
+                                  <span>RAM: <strong className="text-[#141414]">{dev.serverMetrics.ramUsagePercent}%</strong></span>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Card Footer */}
+                        <div className="mt-3 pt-2.5 border-t border-[#141414]/15 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#555555] font-serif">
+                          <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                            <span className="truncate max-w-[150px] sm:max-w-none">{dev.location}</span>
+                            <span className="px-1.5 py-0.5 bg-[#EAE9E5] text-[#141414] border border-[#141414]/20 rounded-xs font-mono text-[10px] truncate max-w-[160px]" title={`Alojado en: ${dev.hostedIn?.trim() || 'Desconocido'}`}>
+                              {dev.hostedIn?.trim() || 'Desconocido'}
+                            </span>
+                          </div>
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                openQuickDiagnostic(dev);
+                              }}
+                              className="text-[10px] text-[#92400E] bg-[#FFFBEB] hover:bg-[#D97706] hover:text-[#FFFFFF] border border-[#FCD34D] font-mono font-bold flex items-center space-x-1 px-2 py-0.5 rounded-xs transition-colors cursor-pointer group"
+                              title="Diagnóstico Rápido: Ejecución simultánea de Ping, Traceroute y SNMP"
+                            >
+                              <Zap className="w-3 h-3 text-[#D97706] group-hover:text-[#FFFFFF] transition-colors" />
+                              <span>Diagnóstico</span>
+                            </button>
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                openAuditReport(dev);
+                              }}
+                              className="text-[10px] text-[#0284C7] hover:text-[#141414] font-mono flex items-center space-x-1 px-1.5 py-0.5 rounded-xs hover:bg-[#EAE9E5] transition-colors cursor-pointer"
+                              title="Exportar ficha técnica y auditoría en PDF de este equipo"
+                            >
+                              <FileText className="w-3 h-3" />
+                              <span>PDF</span>
+                            </button>
+                            <span className="font-mono text-[10px] hidden sm:inline">Sondeo: {dev.lastPolled}</span>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Table View (Grouped & Collapsible with "Alojado en" column) */}
+      {viewMode === 'table' && sortedDevices.length > 0 && (
+        <div className="space-y-3">
+          {groupedDevices.map(({ groupName, items, onlineCount, warningCount, offlineCount }) => {
+            const isCollapsed = Boolean(collapsedGroups[groupName]);
+            const isUnknownGroup = groupName === 'Desconocido';
+
+            return (
+              <div key={groupName} className="bg-[#FFFFFF] border border-[#141414] rounded-sm overflow-hidden">
+                {/* Collapsible Group Header */}
+                <button
+                  type="button"
+                  onClick={() => toggleGroupCollapse(groupName)}
+                  aria-expanded={!isCollapsed}
+                  className="w-full px-3.5 py-2.5 bg-[#EAE9E5] hover:bg-[#DFDDD8] border-b border-[#141414]/20 flex flex-wrap items-center justify-between gap-2 text-left transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center space-x-2.5 min-w-0">
+                    {isCollapsed ? (
+                      <ChevronRight className="w-4 h-4 text-[#141414] shrink-0" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4 text-[#141414] shrink-0" />
+                    )}
+                    {isUnknownGroup ? (
+                      <Server className="w-4 h-4 text-[#555555] shrink-0" />
+                    ) : (
+                      <Cloud className="w-4 h-4 text-[#141414] shrink-0" />
+                    )}
+                    <span className="font-serif font-bold text-sm text-[#141414] truncate">
+                      {groupName}
+                    </span>
+                    <span className="px-2 py-0.5 bg-[#FFFFFF] border border-[#141414]/30 rounded-xs font-mono text-[10px] font-bold text-[#141414] shrink-0">
+                      {items.length} {items.length === 1 ? 'equipo' : 'equipos'}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center space-x-2 text-[10px] font-mono shrink-0">
+                    {onlineCount > 0 && (
+                      <span className="px-1.5 py-0.5 bg-[#E2F7E8] text-[#0A5C28] border border-[#0A5C28]/30 rounded-xs font-bold">
+                        {onlineCount} online
+                      </span>
+                    )}
+                    {warningCount > 0 && (
+                      <span className="px-1.5 py-0.5 bg-[#FEF5E7] text-[#8C5302] border border-[#8C5302]/30 rounded-xs font-bold">
+                        {warningCount} alerta
+                      </span>
+                    )}
+                    {offlineCount > 0 && (
+                      <span className="px-1.5 py-0.5 bg-[#FDE8E8] text-[#9B1C1C] border border-[#9B1C1C]/30 rounded-xs font-bold">
+                        {offlineCount} offline
+                      </span>
+                    )}
+                  </div>
+                </button>
+
+                {/* Collapsible Group Table */}
+                {!isCollapsed && (
+                  <div className="overflow-x-auto">
+                    <table className="w-full min-w-[980px] text-left text-xs border-collapse font-serif">
+                      <thead>
+                        <tr className="border-b border-[#141414] bg-[#F6F5F2] text-[#141414]">
+                          <th className="px-4 py-2.5">Equipo</th>
+                          <th className="px-4 py-2.5">Tipo</th>
+                          <th className="px-4 py-2.5">Dirección IP</th>
+                          <th className="px-4 py-2.5">MAC</th>
+                          <th className="px-4 py-2.5">Alojado en</th>
+                          <th className="px-4 py-2.5">Estado</th>
+                          <th className="px-4 py-2.5">Latencia</th>
+                          <th className="px-4 py-2.5">Ubicación</th>
+                          <th className="px-4 py-2.5 text-right">Acción</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#141414]/15">
+                        {items.map(dev => {
+                          const hostedLabel = dev.hostedIn?.trim() || 'Desconocido';
+                          const isUnknownHosted = hostedLabel === 'Desconocido';
+                          return (
+                            <tr
+                              key={dev.id}
+                              onClick={() => setSelectedDevice(dev)}
+                              className="hover:bg-[#F9F8F5] cursor-pointer transition-colors"
+                            >
+                              <td className="px-4 py-2.5">
+                                <div className="flex items-center space-x-2">
+                                  {getDeviceIcon(dev)}
+                                  <div>
+                                    <div className="font-serif font-bold text-[#141414]">{dev.name}</div>
+                                    <div className="text-[10px] text-[#555555] font-mono">{dev.vendor} {dev.model}</div>
+                                  </div>
+                                </div>
+                              </td>
+                              <td className="px-4 py-2.5 font-serif text-[#141414]">
+                                {isRouterDevice(dev)
+                                  ? 'Router'
+                                  : dev.type === 'switch_router'
+                                  ? 'Switch'
+                                  : dev.type === 'ups'
+                                  ? 'Sistema UPS'
+                                  : dev.type === 'server_pc'
+                                  ? 'Servidor / PC'
+                                  : dev.type === 'ip_phone'
+                                  ? 'Teléfono IP'
+                                  : dev.type === 'onu'
+                                  ? 'ONU'
+                                  : 'Impresora'}
+                              </td>
+                              <td className="px-4 py-2.5 font-mono text-[#141414] font-bold">
+                                {dev.ipAddress}
+                              </td>
+                              <td className="px-4 py-2.5 font-mono text-[11px] text-[#141414] whitespace-nowrap">
+                                {dev.macAddress?.trim() || 'Desconocido'}
+                              </td>
+                              <td className="px-4 py-2.5">
+                                <span
+                                  className={`inline-block px-2 py-0.5 rounded-xs font-mono text-[11px] border ${
+                                    isUnknownHosted
+                                      ? 'bg-[#F6F5F2] text-[#555555] border-[#141414]/20'
+                                      : 'bg-[#EAE9E5] text-[#141414] border-[#141414]/35 font-bold'
+                                  }`}
+                                >
+                                  {hostedLabel}
+                                </span>
+                              </td>
+                              <td className="px-4 py-2.5">
+                                {getStatusBadge(dev.status)}
+                              </td>
+                              <td className="px-4 py-2.5 font-mono">
+                                {dev.ping.currentLatencyMs.toFixed(1)} ms
+                              </td>
+                              <td className="px-4 py-2.5 text-[#555555] font-mono text-[11px]">
+                                {dev.location}
+                              </td>
+                              <td className="px-4 py-2.5 text-right">
+                                <div className="flex items-center justify-end space-x-1.5" onClick={e => e.stopPropagation()}>
+                                  <button
+                                    onClick={() => openQuickDiagnostic(dev)}
+                                    className="px-2.5 py-1 rounded-sm bg-[#FFFBEB] hover:bg-[#D97706] hover:text-[#FFFFFF] text-[#92400E] border border-[#FCD34D] font-medium transition-all text-xs flex items-center space-x-1 cursor-pointer group"
+                                    title="Diagnóstico Rápido: Ejecución simultánea de Ping, Traceroute y verificación SNMP"
+                                  >
+                                    <Zap className="w-3.5 h-3.5 text-[#D97706] group-hover:text-[#FFFFFF] transition-colors" />
+                                    <span>Diagnóstico Rápido</span>
+                                  </button>
+                                  <button
+                                    onClick={() => setSelectedDevice(dev)}
+                                    className="px-2.5 py-1 rounded-sm bg-[#FFFFFF] hover:bg-[#141414] hover:text-[#FFFFFF] text-[#141414] border border-[#141414] font-medium transition-all text-xs cursor-pointer"
+                                  >
+                                    Inspeccionar
+                                  </button>
+                                  <button
+                                    onClick={() => openAuditReport(dev)}
+                                    className="p-1 text-[#555555] hover:text-[#0284C7] hover:bg-[#F0F9FF] border border-transparent hover:border-[#BAE6FD] rounded-xs transition-colors cursor-pointer"
+                                    title={`Exportar Ficha Técnica de Auditoría PDF (${dev.name})`}
+                                  >
+                                    <FileText className="w-3.5 h-3.5" />
+                                  </button>
+                                  <button
+                                    onClick={(e) => handleDeleteDevice(dev.id, dev.name, e)}
+                                    className="p-1 text-[#888888] hover:text-[#9B1C1C] hover:bg-[#FDE8E8] rounded-xs transition-colors cursor-pointer"
+                                    title="Eliminar"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       )}
 
@@ -1146,8 +1385,8 @@ export const DeviceList: React.FC = () => {
       {/* MODAL: REGISTRAR EQUIPO REAL CON PRUEBA PREVIA EN VIVO */}
       {/* ========================================================== */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#141414]/50 backdrop-blur-[2px] overflow-y-auto">
-          <div className="relative w-full max-w-xl bg-[#FFFFFF] border border-[#141414] rounded-sm p-5 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#141414]/50 backdrop-blur-[2px]">
+          <div className="relative w-full max-w-xl max-h-[92vh] overflow-y-auto bg-[#FFFFFF] border border-[#141414] rounded-sm p-4 sm:p-5 shadow-2xl space-y-4">
             {/* Modal Title */}
             <div className="flex items-center justify-between border-b border-[#141414]/20 pb-3">
               <div className="flex items-center space-x-2">
@@ -1262,12 +1501,12 @@ export const DeviceList: React.FC = () => {
 
             {/* LIVE PRE-SAVE TESTS */}
             <div className="bg-[#F6F5F2] border border-[#141414]/30 rounded-sm p-3 space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-serif font-bold text-[#141414] flex items-center space-x-1.5">
-                  <Activity className="w-3.5 h-3.5 text-[#141414]" />
+                  <Activity className="w-3.5 h-3.5 text-[#141414] shrink-0" />
                   <span>Diagnóstico Previo de Conectividad en Tiempo Real</span>
                 </span>
-                <div className="flex items-center space-x-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     onClick={handleRunPingTest}
                     disabled={!newDeviceIp || isTestingPing}

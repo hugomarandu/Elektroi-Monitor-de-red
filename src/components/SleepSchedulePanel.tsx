@@ -280,7 +280,7 @@ export const SleepSchedulePanel: React.FC = () => {
           </div>
 
           {/* Quick Metrics of Devices in Schedule */}
-          <div className="flex flex-wrap lg:flex-col gap-2 min-w-[240px] text-xs font-mono bg-[#FFFFFF]/70 p-2.5 rounded-sm border border-[#141414]/15">
+          <div className="flex flex-wrap lg:flex-col gap-2 w-full lg:w-auto lg:min-w-[260px] text-xs font-mono bg-[#FFFFFF]/70 p-2.5 rounded-sm border border-[#141414]/15">
             <div className="flex justify-between items-center w-full">
               <span className="text-[#555555]">Equipos con Descanso:</span>
               <strong className="text-[#141414]">{devicesWithSleep.length}</strong>
@@ -307,7 +307,7 @@ export const SleepSchedulePanel: React.FC = () => {
       {/* 2. CONTROL DE "MODO ASUETO INESPERADO" (EXCEPCIÓN INMEDIATA) */}
       {/* ========================================================================= */}
       <div className="bg-[#FFFFFF] border border-[#141414] rounded-sm p-4 shadow-xs">
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
               <ShieldAlert className="w-4 h-4 text-[#E63946]" />
@@ -666,7 +666,7 @@ export const SleepSchedulePanel: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center space-x-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={handleBulkEnableOffices}
               className="px-2.5 py-1.5 bg-[#FFFFFF] hover:bg-[#EEF2FF] text-[#4338CA] border border-[#C7D2FE] rounded-sm text-xs font-serif font-bold cursor-pointer transition-colors"
@@ -691,7 +691,7 @@ export const SleepSchedulePanel: React.FC = () => {
             placeholder="Filtrar por nombre o IP..."
             value={deviceSearch}
             onChange={(e) => setDeviceSearch(e.target.value)}
-            className="px-2.5 py-1 bg-[#FFFFFF] border border-[#141414]/30 rounded-sm font-mono text-xs w-48 focus:border-[#141414] focus:outline-none"
+            className="px-2.5 py-1 bg-[#FFFFFF] border border-[#141414]/30 rounded-sm font-mono text-xs w-full sm:w-48 focus:border-[#141414] focus:outline-none"
           />
 
           <select
@@ -723,8 +723,8 @@ export const SleepSchedulePanel: React.FC = () => {
         </div>
 
         {/* Device Table */}
-        <div className="max-h-72 overflow-y-auto border border-[#141414]/15 rounded-sm">
-          <table className="w-full text-left text-xs font-serif border-collapse">
+        <div className="max-h-72 overflow-auto border border-[#141414]/15 rounded-sm">
+          <table className="w-full min-w-[600px] text-left text-xs font-serif border-collapse">
             <thead className="bg-[#EAE9E5] border-b border-[#141414]/15 text-[#141414] sticky top-0">
               <tr>
                 <th className="px-3 py-2 font-bold">Equipo</th>

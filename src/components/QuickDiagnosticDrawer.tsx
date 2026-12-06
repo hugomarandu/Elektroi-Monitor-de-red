@@ -189,13 +189,13 @@ SysDescr:       ${diagnosticData.snmp.sysDescr || 'N/A'}
         {/* ========================================================================= */}
         {/* 1. DRAWER HEADER */}
         {/* ========================================================================= */}
-        <div className="p-4 bg-[#F9F8F5] border-b border-[#141414] flex items-center justify-between shrink-0">
-          <div className="flex items-center space-x-3">
-            <div className="p-2 bg-[#EAE9E5] border border-[#141414]/25 rounded-sm">
+        <div className="p-3.5 sm:p-4 bg-[#F9F8F5] border-b border-[#141414] flex items-start sm:items-center justify-between gap-2 shrink-0">
+          <div className="flex items-start sm:items-center space-x-3 min-w-0 flex-1">
+            <div className="p-2 bg-[#EAE9E5] border border-[#141414]/25 rounded-sm shrink-0">
               {getDeviceIcon(device)}
             </div>
-            <div>
-              <div className="flex items-center space-x-2">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-1.5">
                 <span className="inline-flex items-center space-x-1 px-1.5 py-0.2 bg-[#E0F2FE] text-[#0369A1] border border-[#BAE6FD] text-[10px] font-mono font-bold rounded-xs uppercase">
                   <Zap className="w-3 h-3 text-[#D97706]" />
                   <span>Diagnóstico Rápido</span>
@@ -236,11 +236,11 @@ SysDescr:       ${diagnosticData.snmp.sysDescr || 'N/A'}
         {/* ========================================================================= */}
         {/* 2. TAB SELECTOR */}
         {/* ========================================================================= */}
-        <div className="px-4 pt-2.5 bg-[#F9F8F5] border-b border-[#141414]/20 flex items-center justify-between shrink-0">
-          <div className="flex space-x-1 text-xs font-serif">
+        <div className="px-3 sm:px-4 pt-2 bg-[#F9F8F5] border-b border-[#141414]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-1 text-xs font-serif overflow-x-auto no-scrollbar w-full sm:w-auto">
             <button
               onClick={() => setActiveTab('all')}
-              className={`px-3 py-1.5 border-b-2 font-bold cursor-pointer transition-colors ${
+              className={`px-3 py-1.5 border-b-2 font-bold cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                 activeTab === 'all'
                   ? 'border-[#141414] text-[#141414]'
                   : 'border-transparent text-[#555555] hover:text-[#141414]'
@@ -250,7 +250,7 @@ SysDescr:       ${diagnosticData.snmp.sysDescr || 'N/A'}
             </button>
             <button
               onClick={() => setActiveTab('ping')}
-              className={`px-3 py-1.5 border-b-2 font-bold cursor-pointer transition-colors flex items-center space-x-1 ${
+              className={`px-3 py-1.5 border-b-2 font-bold cursor-pointer transition-colors flex items-center space-x-1 whitespace-nowrap shrink-0 ${
                 activeTab === 'ping'
                   ? 'border-[#141414] text-[#141414]'
                   : 'border-transparent text-[#555555] hover:text-[#141414]'
@@ -261,7 +261,7 @@ SysDescr:       ${diagnosticData.snmp.sysDescr || 'N/A'}
             </button>
             <button
               onClick={() => setActiveTab('traceroute')}
-              className={`px-3 py-1.5 border-b-2 font-bold cursor-pointer transition-colors flex items-center space-x-1 ${
+              className={`px-3 py-1.5 border-b-2 font-bold cursor-pointer transition-colors flex items-center space-x-1 whitespace-nowrap shrink-0 ${
                 activeTab === 'traceroute'
                   ? 'border-[#141414] text-[#141414]'
                   : 'border-transparent text-[#555555] hover:text-[#141414]'
@@ -272,7 +272,7 @@ SysDescr:       ${diagnosticData.snmp.sysDescr || 'N/A'}
             </button>
             <button
               onClick={() => setActiveTab('snmp')}
-              className={`px-3 py-1.5 border-b-2 font-bold cursor-pointer transition-colors flex items-center space-x-1 ${
+              className={`px-3 py-1.5 border-b-2 font-bold cursor-pointer transition-colors flex items-center space-x-1 whitespace-nowrap shrink-0 ${
                 activeTab === 'snmp'
                   ? 'border-[#141414] text-[#141414]'
                   : 'border-transparent text-[#555555] hover:text-[#141414]'
@@ -283,7 +283,7 @@ SysDescr:       ${diagnosticData.snmp.sysDescr || 'N/A'}
             </button>
           </div>
 
-          <div className="pb-1.5">
+          <div className="pb-1.5 shrink-0">
             {diagnosticData && getStatusBadge(diagnosticData.overallStatus)}
           </div>
         </div>
@@ -354,7 +354,7 @@ SysDescr:       ${diagnosticData.snmp.sysDescr || 'N/A'}
                 </p>
 
                 {/* 3 Metric Pills */}
-                <div className="grid grid-cols-3 gap-2 pt-1 font-mono text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 font-mono text-xs">
                   <div className="p-2 bg-[#FFFFFF] border border-[#141414]/20 rounded-xs">
                     <div className="text-[10px] text-[#555555] uppercase">Latencia ICMP</div>
                     <div className="text-sm font-bold text-[#141414] mt-0.5">
@@ -392,7 +392,7 @@ SysDescr:       ${diagnosticData.snmp.sysDescr || 'N/A'}
               {/* ========================================================================= */}
               {(activeTab === 'all' || activeTab === 'ping') && (
                 <div className="p-3.5 bg-[#FFFFFF] border border-[#141414] rounded-sm space-y-3">
-                  <div className="flex items-center justify-between border-b border-[#141414]/15 pb-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#141414]/15 pb-2">
                     <div className="flex items-center space-x-2">
                       <div className="p-1 bg-[#E0F2FE] border border-[#BAE6FD] rounded-xs text-[#0284C7]">
                         <Wifi className="w-3.5 h-3.5" />
@@ -412,11 +412,11 @@ SysDescr:       ${diagnosticData.snmp.sysDescr || 'N/A'}
 
                   {/* 4 Packet Sequence Visualizer */}
                   <div>
-                    <div className="text-[11px] font-mono text-[#555555] mb-1.5 flex justify-between">
+                    <div className="text-[11px] font-mono text-[#555555] mb-1.5 flex flex-wrap justify-between gap-1">
                       <span>Muestreo de paquetes ICMP Echo (4 transmitidos):</span>
                       <span>Jitter: <strong className="text-[#141414]">{diagnosticData.ping.jitterMs.toFixed(2)} ms</strong></span>
                     </div>
-                    <div className="grid grid-cols-4 gap-2 font-mono text-xs">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs">
                       {[1, 2, 3, 4].map((seq) => {
                         const isLost = diagnosticData.ping.packetLossPercent === 100;
                         const variance = ((seq % 2 === 0 ? 0.2 : -0.15) * diagnosticData.ping.latencyMs);
@@ -443,16 +443,16 @@ SysDescr:       ${diagnosticData.snmp.sysDescr || 'N/A'}
                   </div>
 
                   {/* Min / Avg / Max Bar */}
-                  <div className="grid grid-cols-3 gap-2 bg-[#F6F5F2] p-2 rounded-xs font-mono text-xs border border-[#141414]/10">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-[#F6F5F2] p-2 rounded-xs font-mono text-xs border border-[#141414]/10">
                     <div>
                       <span className="text-[#555555] text-[10px]">Mínima:</span>{' '}
                       <strong className="text-[#141414]">{diagnosticData.ping.minLatencyMs} ms</strong>
                     </div>
-                    <div className="text-center">
+                    <div className="sm:text-center">
                       <span className="text-[#555555] text-[10px]">Promedio RTT:</span>{' '}
                       <strong className="text-[#0284C7] font-bold">{diagnosticData.ping.latencyMs.toFixed(1)} ms</strong>
                     </div>
-                    <div className="text-right">
+                    <div className="sm:text-right">
                       <span className="text-[#555555] text-[10px]">Máxima:</span>{' '}
                       <strong className="text-[#141414]">{diagnosticData.ping.maxLatencyMs} ms</strong>
                     </div>
@@ -474,7 +474,7 @@ SysDescr:       ${diagnosticData.snmp.sysDescr || 'N/A'}
               {/* ========================================================================= */}
               {(activeTab === 'all' || activeTab === 'traceroute') && (
                 <div className="p-3.5 bg-[#FFFFFF] border border-[#141414] rounded-sm space-y-3">
-                  <div className="flex items-center justify-between border-b border-[#141414]/15 pb-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#141414]/15 pb-2">
                     <div className="flex items-center space-x-2">
                       <div className="p-1 bg-[#FEF3C7] border border-[#FDE68A] rounded-xs text-[#D97706]">
                         <Network className="w-3.5 h-3.5" />
@@ -519,7 +519,7 @@ SysDescr:       ${diagnosticData.snmp.sysDescr || 'N/A'}
                               ? 'bg-[#F0FDF4] border-[#BBF7D0]'
                               : 'bg-[#F9F8F5] border-[#141414]/20 hover:border-[#141414]/40'
                           }`}>
-                            <div className="flex items-center justify-between">
+                            <div className="flex flex-wrap items-center justify-between gap-1.5">
                               <div className="flex items-center space-x-2">
                                 <span className="font-bold text-[#141414]">{hop.ip}</span>
                                 {hop.hostname && (
@@ -555,7 +555,7 @@ SysDescr:       ${diagnosticData.snmp.sysDescr || 'N/A'}
               {/* ========================================================================= */}
               {(activeTab === 'all' || activeTab === 'snmp') && (
                 <div className="p-3.5 bg-[#FFFFFF] border border-[#141414] rounded-sm space-y-3">
-                  <div className="flex items-center justify-between border-b border-[#141414]/15 pb-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#141414]/15 pb-2">
                     <div className="flex items-center space-x-2">
                       <div className="p-1 bg-[#CCFBF1] border border-[#99F6E4] rounded-xs text-[#0D9488]">
                         <Shield className="w-3.5 h-3.5" />

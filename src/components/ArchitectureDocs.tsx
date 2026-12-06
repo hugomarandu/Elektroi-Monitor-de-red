@@ -176,10 +176,10 @@ CREATE INDEX idx_metrics_query ON device_metrics_timeseries(device_id, metric_na
             </p>
           </div>
 
-          <div className="flex bg-[#EAE9E5] p-1 rounded-sm border border-[#141414]/30 text-xs">
+          <div className="flex items-center gap-1 bg-[#EAE9E5] p-1 rounded-sm border border-[#141414]/30 text-xs overflow-x-auto no-scrollbar max-w-full">
             <button
               onClick={() => setActiveSection('architecture')}
-              className={`px-3 py-1 rounded-sm font-serif font-bold transition-all ${
+              className={`px-3 py-1 rounded-sm font-serif font-bold transition-all whitespace-nowrap shrink-0 ${
                 activeSection === 'architecture'
                   ? 'bg-[#141414] text-[#FFFFFF]'
                   : 'text-[#141414] hover:bg-[#FFFFFF]'
@@ -189,7 +189,7 @@ CREATE INDEX idx_metrics_query ON device_metrics_timeseries(device_id, metric_na
             </button>
             <button
               onClick={() => setActiveSection('database')}
-              className={`px-3 py-1 rounded-sm font-serif font-bold transition-all ${
+              className={`px-3 py-1 rounded-sm font-serif font-bold transition-all whitespace-nowrap shrink-0 ${
                 activeSection === 'database'
                   ? 'bg-[#141414] text-[#FFFFFF]'
                   : 'text-[#141414] hover:bg-[#FFFFFF]'
@@ -199,7 +199,7 @@ CREATE INDEX idx_metrics_query ON device_metrics_timeseries(device_id, metric_na
             </button>
             <button
               onClick={() => setActiveSection('mvp_guide')}
-              className={`px-3 py-1 rounded-sm font-serif font-bold transition-all ${
+              className={`px-3 py-1 rounded-sm font-serif font-bold transition-all whitespace-nowrap shrink-0 ${
                 activeSection === 'mvp_guide'
                   ? 'bg-[#141414] text-[#FFFFFF]'
                   : 'text-[#141414] hover:bg-[#FFFFFF]'
